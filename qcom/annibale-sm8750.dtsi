@@ -872,3 +872,33 @@
 		mt-size = <0x100000>;
 	};
 };
+
+&qupv3_se5_i2c {
+	/* GPIO84 is used as TFA98xx speaker PA IRQ */
+	nq@64 {
+		reg = <0x64>;
+		status = "disabled";
+	};
+};
+
+&pmih010x_haptics {
+	status = "ok";
+	qcom,vmax-mv = <1300>;
+	qcom,custom_vmax_mv = <8300>;
+	qcom,f0-vmax-mv = <1300>;
+	qcom,lra-period-us = <5714>;
+	qcom,lra-f0-cal-count = <570>;
+	qcom,lra-f0-default = <170>;
+	qcom,lra-f0-min = <160>;
+	qcom,lra-f0-max = <185>;
+};
+
+&pm8550_flash0 {
+	qcom,max-current-ma = <500>;
+	qcom,duration-ms = <300>;
+	xiaomi,max-duration-ms = <300>;
+};
+
+&pm8550_switch0 {
+	qcom,led-mask = <1>;
+};

@@ -47,12 +47,13 @@
 		compatible = "ti,bq27z561_master";
 		ic_role = <0>;
 		reg = <0x55>;
-		unseal_key = /bits/ 8 <0x0b 0x02 0x02 0x55>;
+		unseal_key = /bits/ 8 <0xa6 0x35 0xcf 0x41>;
 		bq,charge-full-design = <7040>;
 		soh_th = <92>;
 		cycle_th = <400>;
 		cycle_step = <50>;
 		resistance-id = <100000>;
+		support_new_soc_smooth;
 		status = "ok";
 		base_termv = <3000>;
 		base_termv_gl = <3050>;
@@ -159,6 +160,7 @@
 	ffc_terminated_by_cp = <1>;
 	curr_terminate_compensation = <700>;
 	support_pps_100w = <3>;
+	drop_fv_cycle = <0>;
 };
 
 &mca_strategy_quick_charge {
@@ -181,16 +183,17 @@
 	ibus_compensation = <0 0 0>;
 	has-global-batt-para;
 	support_cp_vfc = <1>;
-	third_pps_switch_pmic = <1>;
 	support_ichg_cutoff_priority = <0>;
 	support_curr_monitor = <1>;
 	curr_monitor_time_s = <120>;
-	support-third-pps-power;
 	gl_third_pps_vbus_max = <20000>;
 	gl_third_pps_ibus_max = <5000>;
 	gl_third_pps_ibat_limit = <20000>;
 	effective-on-p-generation = <1>;
 	anti-overvoltage-strategy = <1>;
+	drop_fv_cycle = <0>;
+	use-normal-interval;
+	drop_fcc_para = "300", "500", "400", "500", "800", "1000", "65535", "1500";
 	/*vstep_para =
 		"1", "2000", "2",
 		"2", "2000", "4",
@@ -201,10 +204,10 @@
 	vstep_para =
 		"1", "300", "2000", "0", "2",
 		"2", "300", "2000", "0", "4",
-		"4", "300", "8000", "20", "20",
-		"4", "300", "4000", "20", "17",
-		"4", "300", "2000", "10", "8",
-		"4", "300", "1200", "10", "5",
+		"4", "300", "8000", "0", "10",
+		"4", "300", "4000", "0", "5",
+		"4", "300", "1500", "0", "2",
+		"4", "300", "1000", "0", "2",
 		"4", "300", "600", "0", "2",
 		"1", "800", "2000", "0", "2",
 		"2", "800", "2000", "0", "4",
@@ -538,6 +541,8 @@
 	terminated_by_cp = <1>;
 	clear_CC_per_hundred = <0>;
 	fg_hightemp_vterm = <4200>;
+	drop_fv_cycle = <0>;
+	support_new_soc_smooth;
 	support-lossless-rechg = <1>;
 	lossless_rechg_cfg = <18 47 300>;
 	support_normal_force_full;
@@ -592,7 +597,8 @@
 &smart_charge {
 	status = "ok";
 	cell_type = <1>;
-	support_cc_ichg;
+	/delete-property/ support_csd;
+	support_csd_2p0 = <0>;
 	support_sensechg_v2;
 	cc_ichg_cfg = </* cyclecount delta_ichg*/
 	800 100
