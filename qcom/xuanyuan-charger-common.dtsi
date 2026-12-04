@@ -69,6 +69,7 @@
 		resistance-id = <100000>;
 		support-version-compatible;
 		support_nvt1000_ota = <1>;
+		support_new_soc_smooth;
 		status = "ok";
 	};
 
@@ -160,7 +161,8 @@
 	status = "ok";
 	ffc_temp_low = <15>;
 	ffc_temp_high = <48>;
-	pmic_fv_compensation = <25>;
+	pmic_fv_compensation = <0>;
+	drop_fv_cycle = <0>;
 	support_reverse_quick_charge;
 	rev_req_vadp = <6700 5000>;
 	rev_vadp_valid_h = <6800 5400>;
@@ -176,7 +178,7 @@
 	div_single_curr = <4500 11000 15600>;
 	div_max_curr = <5000 12000 15600>;
 	max_power = <90000>;
-	ibus_compensation = <600 300 200>;
+	ibus_compensation = <0 0 0>;
 	qc_normal_charge_fv = <4500>;
 	pps_taper_vol_hys = <5>;
 	pps_taper_fcc_thr = <2100>;
@@ -193,22 +195,25 @@
 		"0", "300";
 	support_curr_monitor = <1>;
 	curr_monitor_time_s = <130>;
+	support_ichg_cutoff_priority = <0>;
+	drop_fv_cycle = <0>;
+	drop_fcc_para = "400", "500", "800", "1000", "65535", "1500";
 
 	vstep_para =
 		"1", "800", "2000", "0", "2",
 		"2", "800", "2000", "0", "4",
-		"4", "800", "8000", "0", "20",
-		"4", "800", "4000", "0", "15",
-		"4", "800", "1500", "0", "5",
-		"4", "800", "1000", "0", "2",
-		"4", "800", "600", "0", "2";
+		"4", "800", "8000", "0", "10",
+		"4", "800", "6000", "0", "5",
+		"4", "800", "4000", "0", "2";
 
 	batt_para =
 		"0", "atl", "temp_para1",
 		"0", "lwn", "temp_para1";
 	/* temp_low, temp_high, low_temp_hys, high_temp_hys, max_current, normal_fv, ffc_fv,volt_para_name stage_para_name*/
 	temp_para1 =
-		"-65535", "10", "0", "0", "0", "4100", "4100", "null", "null", "null", "null",
+		"-65535", "0", "0", "0", "0", "4520", "4520", "normal_para_n0", "null", "null", "null",
+		"0", "5", "0", "0", "0", "4520", "4520", "normal_para_0_5", "null", "null", "null",
+		"5", "10", "0", "0", "0", "4520", "4520", "normal_para_5_10", "null", "null", "null",
 		"10", "15", "0", "0", "6864",  "4520", "4520", "normal_para_10_15", "null", "null", "null",
 		"15", "20", "0", "0", "12250", "4500", "4570", "normal_para_15_20", "ffc_para_15_20", "null", "ffc_stage_15_20",
 		"20", "35", "0", "0", "15600", "4500", "4570", "normal_para_20_35", "ffc_para_20_35", "null", "ffc_stage_20_35",
@@ -216,47 +221,59 @@
 		"40", "48", "2", "2", "15600", "4480", "4570", "normal_para_40_48", "ffc_para_40_48", "null", "ffc_stage_40_48",
 		"48", "65535", "0", "0", "0", "4100", "4100", "null", "null", "null", "null";
 
+	normal_para_n0 =
+		"4193", "572", "457",
+		"4513", "457", "286";
+
+	normal_para_0_5 =
+		"4193", "1144", "858",
+		"4513", "858", "286";
+
+	normal_para_5_10 =
+		"4193", "1716", "1144",
+		"4513", "1144", "286";
+
 	normal_para_10_15 =
-		"4200", "6864", "5720",
+		"4193", "6864", "5720",
 		"4513", "5720", "800";
 
 	normal_para_15_20 =
 		"4493", "6864", "800";
 	ffc_para_15_20 =
-		"4250", "12250", "10296",
-		"4400", "10296", "8580",
-		"4500", "8580", "6864",
-		"4563", "6864", "1500";
+		"4243", "12250", "10296",
+		"4393", "10296", "8580",
+		"4493", "8580", "6864",
+		"4570", "6864", "915";
 	ffc_stage_15_20 = <0 1 0 0 0 0 0 0>;
 
 	normal_para_20_35 =
 		"4493", "6864", "800";
 	ffc_para_20_35 =
-		"4300", "15600", "12400",
-		"4320", "12400", "10296",
-		"4400", "10296", "8580",
-		"4500", "8580", "6864",
-		"4563", "6864", "1500";
+		"4293", "15600", "12400",
+		"4313", "12400", "10296",
+		"4393", "10296", "8580",
+		"4493", "8580", "6864",
+		"4570", "6864", "1144";
 	ffc_stage_20_35 = <0 0 0 0 0 0 0 0 0 0>;
 
 	normal_para_35_40 =
 		"4483", "6864", "800";
 	ffc_para_35_40 =
-		"4300", "15600", "12400",
-		"4320", "12400", "10296",
-		"4400", "10296", "8580",
-		"4500", "8580", "6864",
-		"4563", "6864", "2000";
+		"4293", "15600", "12400",
+		"4313", "12400", "10296",
+		"4393", "10296", "8580",
+		"4493", "8580", "6864",
+		"4570", "6864", "1659";
 	ffc_stage_35_40 = <0 0 0 0 0 0 0 0 0 0>;
 
 	normal_para_40_48 =
 		"4473", "6864", "800";
 	ffc_para_40_48 =
-		"4300", "15600", "12400",
-		"4320", "12400", "10296",
-		"4400", "10296", "8580",
-		"4500", "8580", "6864",
-		"4563", "6864", "2500";
+		"4293", "15600", "12400",
+		"4313", "12400", "10296",
+		"4393", "10296", "8580",
+		"4493", "8580", "6864",
+		"4570", "6864", "2231";
 	ffc_stage_40_48 = <0 0 0 0 0 0 0 0 0 0>;
 };
 
@@ -393,8 +410,13 @@
 	charge-full-design = <6000>;
 	charge-full-design-gl = <5410>;
 	support_dtpt = <1>;
+	support_new_soc_smooth;
+	support_normal_force_full;
+	drop_fv_cycle = <0>;
 	clear_CC_per_hundred = <0>;
-	fg_hightemp_vterm = <4200>;
+	fg_hightemp_vterm = <4150>;
+	support-lossless-curr-limit = <1>;
+	lossless_curr_limit = <600>;
 	support_fl4p0 = <0>;
 	support_nvt1000_ota = <1>;
 	support_batt_xvdd_dfx = <1>;
@@ -405,7 +427,7 @@
 		400 500 600 650 700 800 1000
 		600 700 800 850 950 1050 1250>;
 	support-lossless-rechg = <1>;
-	lossless_rechg_cfg = <15 47 300>;
+	lossless_rechg_cfg = <15 47 40>;
 	suppot_RSOC_0_smooth = <1>;
 	smooth_temp_unit = <0 150>; //15℃
 	smooth_curr_unit = <0 300000 600000 1000000 >;
@@ -471,7 +493,9 @@
 &smart_charge {
 	status = "ok";
 	cell_type = <1>;
-	support_cc_ichg;
+	/delete-property/ support_csd;
+	support_csd_2p0 = <0>;
+	smart_bypass_support = <1>;
 	cc_ichg_cfg = </* cyclecount delta_ichg*/
 	800 100
 	65536 200>;

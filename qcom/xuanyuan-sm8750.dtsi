@@ -1060,3 +1060,58 @@
 &L11B {
     qcom,proxy-consumer-enable;
 };
+
+&qupv3_se5_i2c {
+	/* GPIO84 is the TAS25xx IRQ2; xuanyuan has no RTC6226 FM device. */
+	nq@64 {
+		reg = <0x64>;
+		status = "disabled";
+	};
+};
+
+&pmih010x_haptics {
+	status = "ok";
+	qcom,vmax-mv = <2100>;
+	qcom,custom_vmax_mv = <8500>;
+	qcom,f0-vmax-mv = <2100>;
+	qcom,lra-period-us = <5882>;
+	qcom,lra-f0-cal-count = <570>;
+	qcom,lra-f0-default = <170>;
+	qcom,lra-f0-min = <160>;
+	qcom,lra-f0-max = <180>;
+	qcom,rev_t_lra_us = <70>;
+};
+
+&pm8550_flash0 {
+	qcom,max-current-ma = <500>;
+	qcom,duration-ms = <300>;
+	xiaomi,max-duration-ms = <300>;
+};
+
+&pm8550_flash3 {
+	qcom,max-current-ma = <500>;
+	qcom,duration-ms = <300>;
+	xiaomi,max-duration-ms = <300>;
+};
+
+&pm8550_torch0 {
+	qcom,max-current-ma = <85>;
+	qcom,ires-ua = <5000>;
+};
+
+&pm8550_torch3 {
+	qcom,max-current-ma = <85>;
+	qcom,ires-ua = <5000>;
+};
+
+&pm8550_switch0 {
+	qcom,led-mask = <1>;
+};
+
+&pm8550_switch1 {
+	qcom,led-mask = <8>;
+};
+
+&pm8550_switch2 {
+	qcom,led-mask = <9>;
+};

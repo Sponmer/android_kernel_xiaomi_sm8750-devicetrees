@@ -16,3 +16,15 @@
 		<0x100027f 0x10000>, <0x100027f 0x20000>;
 	qcom,board-id = <0 0>;
 };
+
+&cam_sensor_mclk3_active {
+	config {
+		drive-strength = <4>;
+	};
+};
+
+&cam_sensor_mclk3_suspend {
+	config {
+		drive-strength = <4>;
+	};
+};
