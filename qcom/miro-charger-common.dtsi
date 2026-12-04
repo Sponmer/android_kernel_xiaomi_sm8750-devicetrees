@@ -186,10 +186,18 @@
 	fv_hys_delta_mv = <6>;
 	curr_terminate_ratio = <120>;
 	buck_icl_fcc_curr = <1250 5000>;
-	ibus_compensation = <660 300 200>;
+	ibus_compensation = <660 0 200>;
 	has-global-batt-para;
 	support_cp_vfc = <1>;
 	third_pps_switch_pmic = <1>;
+	curr_terminate_section = <2000>;
+	support_ichg_cutoff_priority = <0>;
+	vstep_para =
+		"1", "800", "2000", "0", "2",
+		"2", "800", "2000", "0", "4",
+		"4", "800", "4000", "0", "8",
+		"4", "800", "2000", "0", "4",
+		"4", "800", "1000", "0", "2";
 	vfc_iout_fsw_map =
 		"6000", "720",
 		"0", "480";
@@ -635,6 +643,9 @@
 	cell_type = <1>;
 	support_cc_ichg;
 	support_sensechg_v2;
+	support_sensechg_v3;
+	/delete-property/ support_csd;
+	support_csd_2p0 = <0>;
 	cc_ichg_cfg = </* cyclecount delta_ichg*/
 	800 100
 	65536 200>;
