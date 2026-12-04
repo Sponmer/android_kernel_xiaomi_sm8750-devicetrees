@@ -211,6 +211,7 @@
 		bus-ovp-threshold = <13000 13000>;
 		bus-ocp-threshold = <7000 7000>;
 		usb-ovp-threshold = <14000 14000>;
+		bus-ucp-fall-deglitch = <50000>;
 	};
 };
 
@@ -302,6 +303,7 @@
 	status = "ok";
 	support_mode = <2>;
 	max_power = <67>;
+	keep-report-max-power;
 };
 
 &mca_qcom_pd_protocol {
@@ -337,14 +339,13 @@
 	pmic_iterm_compensation = <0>;
 	support_reverse_quick_charge;
 	support_revchg_screenon;
-	support-low-voltage-high-current-keep-buck-chg;
 };
 
 &mca_strategy_quick_charge {
 	status = "ok";
 	cp_type = <0>;
 	batt_type = <1>;
-	min_vbat = <3000>;
+	min_vbat = <3450>;
 	max_vbat = <4550>;
 	div_delta_volt = <300 300 600>;
 	div_single_curr = <4500 12000 15600>;
@@ -381,6 +382,10 @@
 	gl_third_pps_vbus_max = <10000>;
 	gl_third_pps_ibus_max = <5000>;
 	gl_third_pps_ibat_limit = <10000>;
+	support_ichg_cutoff_priority = <0>;
+	avoid-overvolt-at-high-temp;
+	support-dtpt-reduce-max-cur;
+	reduce_max_cur = <200>;
 
 	vstep_para =
 		"1", "800", "2000", "0", "2",
@@ -420,7 +425,7 @@
 		"4144", "12400", "10650",
 		"4300", "10650", "9040",
 		"4475", "9040", "7230",
-		"4543", "7230", "2350";
+		"4540", "7230", "2350";
 	ffc_stage_para18_35 = <0 1 0 0 0 0 0 0>;
 
 	normal_volt_para35_48 =
@@ -430,97 +435,13 @@
 		"4144", "12400", "10650",
 		"4300", "10650", "9040",
 		"4475", "9040", "7230",
-		"4543", "7230", "3164";
+		"4540", "7230", "3164";
 	ffc_stage_para35_48 = <0 1 0 0 0 0 0 0>;
 
 	normal_volt_para48_55 =
 		"4053", "4320", "452";
 
 	/* -------------------- batt_para_lwn end -------------------- */
-
-	/* -------------------- base_batt_para_lwn start -------------------- */
-	/* temp_low, temp_high, low_temp_hys, high_temp_hys, max_current, normal_fv, ffc_fv, volt_para_name, stage_para_name*/
-	base_batt_para_lwn =
-		"-65535", "8", "0", "1", "0", "4500", "4500", "null", "null", "null", "null",
-		"8", "13", "0", "0", "2260",  "4500", "4500", "base_normal_volt_para8_13", "null", "null", "null",
-		"13", "18", "0", "0", "3616",  "4500", "4500", "base_normal_volt_para13_18", "null", "null", "null",
-		"18", "35", "0", "0", "7000", "4480", "4550", "base_normal_volt_para18_35", "base_ffc_volt_para18_35", "null", "base_ffc_stage_para18_35",
-		"35", "48", "0", "2", "7000", "4480", "4550", "base_normal_volt_para35_48", "base_ffc_volt_para35_48", "null", "base_ffc_stage_para35_48",
-		"48", "60", "0", "0", "2260", "4100", "4100", "base_normal_volt_para48_60", "null", "null", "null",
-		"60", "65535", "0", "0", "0", "4100", "4100", "null", "null", "null", "null";
-
-	base_normal_volt_para8_13 =
-		"4493", "2260", "452";
-
-	base_normal_volt_para13_18 =
-		"4493", "3616", "452";
-
-	base_normal_volt_para18_35 =
-		"4150", "4000", "3615",
-		"4473", "3615", "226";
-	base_ffc_volt_para18_35 =
-		"4150", "7000", "5425",
-		"4350", "5425", "4520",
-		"4480", "4520", "3615",
-		"4543", "3615", "1175";
-	base_ffc_stage_para18_35 = <0 1 0 0 0 0 0 0>;
-
-	base_normal_volt_para35_48 =
-		"4150", "4000", "3615",
-		"4473", "3615", "226";
-	base_ffc_volt_para35_48 =
-		"4150", "7000", "5425",
-		"4350", "5425", "4520",
-		"4480", "4520", "3615",
-		"4543", "3615", "1582";
-	base_ffc_stage_para35_48 = <0 1 0 0 0 0 0 0>;
-
-	base_normal_volt_para48_60 =
-		"4093", "2260", "452";
-
-	/* -------------------- base_batt_para_lwn end -------------------- */
-
-	/* -------------------- flip_batt_para_lwn start -------------------- */
-	/* temp_low, temp_high, low_temp_hys, high_temp_hys, max_current, normal_fv, ffc_fv, volt_para_name, stage_para_name*/
-	flip_batt_para_lwn =
-		"-65535", "8", "0", "1", "0", "4500", "4500", "null", "null", "null", "null",
-		"8", "13", "0", "0", "2260",  "4500", "4500", "flip_normal_volt_para8_13", "null", "null", "null",
-		"13", "18", "0", "0", "3616",  "4500", "4500", "flip_normal_volt_para13_18", "null", "null", "null",
-		"18", "35", "0", "0", "7000", "4480", "4550", "flip_normal_volt_para18_35", "flip_ffc_volt_para18_35", "null", "flip_ffc_stage_para18_35",
-		"35", "48", "0", "2", "7000", "4480", "4550", "flip_normal_volt_para35_48", "flip_ffc_volt_para35_48", "null", "flip_ffc_stage_para35_48",
-		"48", "60", "0", "0", "2260", "4100", "4100", "flip_normal_volt_para48_60", "null", "null", "null",
-		"60", "65535", "0", "0", "0", "4100", "4100", "null", "null", "null", "null";
-
-	flip_normal_volt_para8_13 =
-		"4493", "2260", "452";
-
-	flip_normal_volt_para13_18 =
-		"4493", "3616", "452";
-
-	flip_normal_volt_para18_35 =
-		"4150", "4000", "3615",
-		"4473", "3615", "226";
-	flip_ffc_volt_para18_35 =
-		"4150", "7000", "5425",
-		"4350", "5425", "4520",
-		"4480", "4520", "3615",
-		"4543", "3615", "1175";
-	flip_ffc_stage_para18_35 = <0 1 0 0 0 0 0 0>;
-
-	flip_normal_volt_para35_48 =
-		"4150", "4000", "3615",
-		"4473", "3615", "226";
-	flip_ffc_volt_para35_48 =
-		"4150", "7000", "5425",
-		"4350", "5425", "4520",
-		"4480", "4520", "3615",
-		"4543", "3615", "1582";
-	flip_ffc_stage_para35_48 = <0 1 0 0 0 0 0 0>;
-
-	flip_normal_volt_para48_60 =
-		"4093", "2260", "452";
-
-	/* -------------------- flip_batt_para_lwn end -------------------- */
 };
 
 &mca_quick_charge_batt_para_gbl {
@@ -554,7 +475,7 @@
 		"4144", "12400", "10650",
 		"4300", "10650", "9040",
 		"4475", "9040", "7230",
-		"4543", "7230", "2350";
+		"4540", "7230", "2350";
 	ffc_stage_para18_35 = <0 1 0 0 0 0 0 0>;
 
 	normal_volt_para35_48 =
@@ -564,97 +485,13 @@
 		"4144", "12400", "10650",
 		"4300", "10650", "9040",
 		"4475", "9040", "7230",
-		"4543", "7230", "3164";
+		"4540", "7230", "3164";
 	ffc_stage_para35_48 = <0 1 0 0 0 0 0 0>;
 
 	normal_volt_para48_55 =
 		"4053", "4320", "452";
 
 	/* -------------------- batt_para_lwn end -------------------- */
-
-	/* -------------------- base_batt_para_lwn start -------------------- */
-	/* temp_low, temp_high, low_temp_hys, high_temp_hys, max_current, normal_fv, ffc_fv, volt_para_name, stage_para_name*/
-	base_batt_para_lwn =
-		"-65535", "8", "0", "1", "0", "4500", "4500", "null", "null", "null", "null",
-		"8", "13", "0", "0", "2260",  "4500", "4500", "base_normal_volt_para8_13", "null", "null", "null",
-		"13", "18", "0", "0", "3616",  "4500", "4500", "base_normal_volt_para13_18", "null", "null", "null",
-		"18", "35", "0", "0", "7000", "4480", "4550", "base_normal_volt_para18_35", "base_ffc_volt_para18_35", "null", "base_ffc_stage_para18_35",
-		"35", "48", "0", "2", "7000", "4480", "4550", "base_normal_volt_para35_48", "base_ffc_volt_para35_48", "null", "base_ffc_stage_para35_48",
-		"48", "60", "0", "0", "2260", "4100", "4100", "base_normal_volt_para48_60", "null", "null", "null",
-		"60", "65535", "0", "0", "0", "4100", "4100", "null", "null", "null", "null";
-
-	base_normal_volt_para8_13 =
-		"4493", "2260", "452";
-
-	base_normal_volt_para13_18 =
-		"4493", "3616", "452";
-
-	base_normal_volt_para18_35 =
-		"4150", "6200", "3615",
-		"4473", "3615", "226";
-	base_ffc_volt_para18_35 =
-		"4150", "7000", "5425",
-		"4350", "5425", "4520",
-		"4480", "4520", "3615",
-		"4543", "3615", "1175";
-	base_ffc_stage_para18_35 = <0 1 0 0 0 0 0 0>;
-
-	base_normal_volt_para35_48 =
-		"4150", "6200", "3615",
-		"4473", "3615", "226";
-	base_ffc_volt_para35_48 =
-		"4150", "7000", "5425",
-		"4350", "5425", "4520",
-		"4480", "4520", "3615",
-		"4543", "3615", "1582";
-	base_ffc_stage_para35_48 = <0 1 0 0 0 0 0 0>;
-
-	base_normal_volt_para48_60 =
-		"4093", "2260", "452";
-
-	/* -------------------- base_batt_para_lwn end -------------------- */
-
-	/* -------------------- flip_batt_para_lwn start -------------------- */
-	/* temp_low, temp_high, low_temp_hys, high_temp_hys, max_current, normal_fv, ffc_fv, volt_para_name, stage_para_name*/
-	flip_batt_para_lwn =
-		"-65535", "8", "0", "1", "0", "4500", "4500", "null", "null", "null", "null",
-		"8", "13", "0", "0", "2260",  "4500", "4500", "flip_normal_volt_para8_13", "null", "null", "null",
-		"13", "18", "0", "0", "3616",  "4500", "4500", "flip_normal_volt_para13_18", "null", "null", "null",
-		"18", "35", "0", "0", "7000", "4480", "4550", "flip_normal_volt_para18_35", "flip_ffc_volt_para18_35", "null", "flip_ffc_stage_para18_35",
-		"35", "48", "0", "2", "7000", "4480", "4550", "flip_normal_volt_para35_48", "flip_ffc_volt_para35_48", "null", "flip_ffc_stage_para35_48",
-		"48", "60", "0", "0", "2260", "4100", "4100", "flip_normal_volt_para48_60", "null", "null", "null",
-		"60", "65535", "0", "0", "0", "4100", "4100", "null", "null", "null", "null";
-
-	flip_normal_volt_para8_13 =
-		"4493", "2260", "452";
-
-	flip_normal_volt_para13_18 =
-		"4493", "3616", "452";
-
-	flip_normal_volt_para18_35 =
-		"4150", "6200", "3615",
-		"4473", "3615", "226";
-	flip_ffc_volt_para18_35 =
-		"4150", "7000", "5425",
-		"4350", "5425", "4520",
-		"4480", "4520", "3615",
-		"4543", "3615", "1175";
-	flip_ffc_stage_para18_35 = <0 1 0 0 0 0 0 0>;
-
-	flip_normal_volt_para35_48 =
-		"4150", "6200", "3615",
-		"4473", "3615", "226";
-	flip_ffc_volt_para35_48 =
-		"4150", "7000", "5425",
-		"4350", "5425", "4520",
-		"4480", "4520", "3615",
-		"4543", "3615", "1582";
-	flip_ffc_stage_para35_48 = <0 1 0 0 0 0 0 0>;
-
-	flip_normal_volt_para48_60 =
-		"4093", "2260", "452";
-
-	/* -------------------- flip_batt_para_lwn end -------------------- */
 };
 
 &mca_strategy_pd_auth {
@@ -754,6 +591,8 @@
 &smart_charge {
 	status = "ok";
 	cell_type = <1>;
+	/delete-property/ support_csd;
+	support_csd_2p0 = <0>;
 	support_cc_ichg;
 	cc_ichg_cfg = </* cyclecount delta_ichg*/
 	800 100
@@ -783,6 +622,7 @@
 
 &mca_business_charger {
 	fsa4480-i2c-handle = <&fsa4480>;
+	keep-report-max-power;
 	status = "ok";
 };
 
@@ -817,7 +657,7 @@
 	1200 1000 1200 2000 2000  2000  2000  2000  2000  2000  /* level 12 */
 	1100 750  1100 1500 1500  1500  1500  1500  1500  1500  /* level 13 */
 	1100 750  1100 1000 1000  1000  1000  1000  1000  1000  /* level 14 */
-	1000 500  1000 500  500   500   500   500   500   500   /* level 15 */
+	1000 750  1000 700  700   700   700   700   700   700   /* level 15 */
 	>;
 };
 

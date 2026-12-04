@@ -779,6 +779,96 @@
 
 /* keyboard end */
 
+&qupv3_se5_i2c {
+	/* GPIO84 is used as TAS25xx speaker PA IRQ */
+	nq@64 {
+		reg = <0x64>;
+		status = "disabled";
+	};
+};
+
+&pmih010x_haptics {
+	status = "disabled";
+	qcom,vmax-mv = <2050>;
+	qcom,custom_vmax_mv = <8300>;
+	qcom,f0-vmax-mv = <2100>;
+	qcom,lra-period-us = <6667>;
+	qcom,lra-f0-cal-count = <570>;
+	qcom,lra-f0-default = <132>;
+	qcom,lra-f0-min = <120>;
+	qcom,lra-f0-max = <140>;
+};
+
+&pm8550_flash0 {
+	qcom,ires-ua = <5000>;
+	qcom,max-current-ma = <400>;
+	qcom,duration-ms = <300>;
+	xiaomi,max-duration-ms = <300>;
+};
+
+&pm8550_flash1 {
+	qcom,ires-ua = <5000>;
+	qcom,max-current-ma = <400>;
+	qcom,duration-ms = <300>;
+	xiaomi,max-duration-ms = <300>;
+};
+
+&pm8550_flash2 {
+	qcom,ires-ua = <5000>;
+	qcom,max-current-ma = <400>;
+	qcom,duration-ms = <300>;
+	xiaomi,max-duration-ms = <300>;
+};
+
+&pm8550_flash3 {
+	qcom,ires-ua = <5000>;
+	qcom,max-current-ma = <400>;
+	qcom,duration-ms = <300>;
+	xiaomi,max-duration-ms = <300>;
+};
+
+&pm8550_torch0 {
+	qcom,ires-ua = <5000>;
+	qcom,max-current-ma = <400>;
+	xiaomi,currents-with-time = <400 100>;
+	xiaomi,time-for-currents = <5000 0xffffffff>;
+};
+
+&pm8550_torch1 {
+	qcom,ires-ua = <5000>;
+	qcom,max-current-ma = <400>;
+	xiaomi,currents-with-time = <400 100>;
+	xiaomi,time-for-currents = <5000 0xffffffff>;
+};
+
+&pm8550_torch2 {
+	qcom,ires-ua = <5000>;
+	qcom,max-current-ma = <400>;
+	xiaomi,currents-with-time = <400 100>;
+	xiaomi,time-for-currents = <5000 0xffffffff>;
+};
+
+&pm8550_torch3 {
+	qcom,ires-ua = <5000>;
+	qcom,max-current-ma = <400>;
+	xiaomi,currents-with-time = <400 100>;
+	xiaomi,time-for-currents = <5000 0xffffffff>;
+};
+
+&pm8550_switch0 {
+	status = "disabled";
+	qcom,led-mask = <0x09>;
+};
+
+&pm8550_switch1 {
+	status = "disabled";
+	qcom,led-mask = <0x06>;
+};
+
+&pm8550_switch2 {
+	qcom,led-mask = <0x0f>;
+};
+
 /* start: remove modem reserve memory and node */
 &mpss_mem {
 	status = "disabled";
