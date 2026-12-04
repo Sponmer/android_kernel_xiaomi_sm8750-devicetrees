@@ -1,3 +1,10 @@
+load(
+    ":qcom/xiaomi_devices.bzl",
+    "get_xiaomi_dtb_list",
+    "get_xiaomi_dtbo_list",
+    "is_xiaomi_sm8750_device",
+)
+
 _platform_map = {
     "sdxkova": {
         "dtb_list": [
@@ -291,6 +298,35 @@ _platform_map = {
             {"name": "kera-evk-emmc-lt9611uxd-hat-overlay.dtbo"},
             {"name": "kera-evk-emmc-wcd9378-dmic-overlay.dtbo"},
             {"name": "kera-evk-emmc-wcd9378-hat-overlay.dtbo"},
+        ],
+    },
+    "warsaw": {
+        "dtb_list": [
+            # keep sorted
+            {"name": "sun.dtb"},
+            {
+                "name": "sunp.dtb",
+                "apq": True,
+            },
+            {
+                "name": "sunp-v2.dtb",
+                "apq": True,
+            },
+            {"name": "sun-v2.dtb"},
+            {"name": "sun-tp.dtb"},
+            {"name": "sun-tp-v2.dtb"},
+            {
+                "name": "sunp-tp.dtb",
+                "apq": True,
+            },
+            {
+                "name": "sunp-tp-v2.dtb",
+                "apq": True,
+            },
+        ],
+        "dtbo_list": [
+            # keep sorted
+            {"name": "warsaw-sm8750-overlay.dtbo"},
         ],
     },
     "parrot-tuivm": {
@@ -623,7 +659,11 @@ def _get_dtb_lists(target, dt_overlay_supported):
     return ret
 
 def get_dtb_list(target, dt_overlay_supported = True):
+    if is_xiaomi_sm8750_device(target):
+        return get_xiaomi_dtb_list(target)
     return [dtb["name"] for dtb in _get_dtb_lists(target, dt_overlay_supported).get("dtb_list", [])]
 
 def get_dtbo_list(target, dt_overlay_supported = True):
+    if is_xiaomi_sm8750_device(target):
+        return get_xiaomi_dtbo_list(target)
     return [dtb["name"] for dtb in _get_dtb_lists(target, dt_overlay_supported).get("dtbo_list", [])]

@@ -1,3 +1,7 @@
+ifeq ($(CONFIG_TARGET_PRODUCT_HAOTIAN),y)
+dtbo-y := sun-eva.dtbo \
+	sun-eva-v2.dtbo
+else
 ifneq ($(CONFIG_ARCH_QTI_VM), y)
 
 ifeq ($(CONFIG_ARCH_SUN), y)
@@ -18,6 +22,7 @@ dtbo-y += trustedvm-kalama-eva-mtp.dtbo \
 	trustedvm-kalama-eva-qrd.dtbo
 endif
 
+endif
 endif
 
 always-y	:= $(dtb-y) $(dtbo-y)

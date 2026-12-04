@@ -1,7 +1,34 @@
-DTC_INCLUDE += $(srctree)/../sm8750-modules/qcom/opensource/camera-kernel
+CAMERA_KERNEL_ROOT ?= $(abspath $(srctree)/../sm8750-modules/qcom/opensource/camera-kernel)
+DTC_INCLUDE += $(CAMERA_KERNEL_ROOT)
 
+ifeq ($(CONFIG_TARGET_PRODUCT_HAOTIAN),y)
+dtbo-y := haotian-sun-camera.dtbo \
+	haotian-sm8750-camera-sensor.dtbo
+else ifeq ($(CONFIG_TARGET_PRODUCT_ANNIBALE),y)
+dtbo-y := annibale-sun-camera.dtbo \
+	annibale-sm8750-camera-sensor.dtbo
+else ifeq ($(CONFIG_TARGET_PRODUCT_BIXI),y)
+dtbo-y := bixi-sun-camera.dtbo \
+	bixi-sm8750-camera-sensor.dtbo
+else ifeq ($(CONFIG_TARGET_PRODUCT_DADA),y)
+dtbo-y := dada-sun-camera.dtbo \
+	dada-sm8750-camera-sensor.dtbo
+else ifeq ($(CONFIG_TARGET_PRODUCT_MIRO),y)
+dtbo-y := miro-sun-camera.dtbo \
+	miro-sm8750-camera-sensor.dtbo
+else ifeq ($(CONFIG_TARGET_PRODUCT_PIANO),y)
+dtbo-y := piano-sun-camera.dtbo \
+	piano-sm8750-camera-sensor.dtbo
+else ifeq ($(CONFIG_TARGET_PRODUCT_WARSAW),y)
+dtbo-y := warsaw-sun-camera.dtbo \
+	warsaw-sm8750-camera-sensor.dtbo
+else ifeq ($(CONFIG_TARGET_PRODUCT_XUANYUAN),y)
+dtbo-y := xuanyuan-sun-camera.dtbo \
+	xuanyuan-sm8750-camera-sensor.dtbo
+else
 ifeq ($(CONFIG_ARCH_SUN), y)
 include $(srctree)/$(src)/config/sun.mk
+endif
 endif
 
 always-y	:= $(dtbo-y) $(dtb-y)

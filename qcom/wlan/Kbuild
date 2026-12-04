@@ -1,3 +1,22 @@
+ifeq ($(CONFIG_TARGET_PRODUCT_HAOTIAN),y)
+dtbo-y := haotian-peach-cnss-v8.dtbo
+else ifeq ($(CONFIG_TARGET_PRODUCT_ANNIBALE),y)
+dtbo-y := annibale-kiwi-cnss-v8.dtbo
+else ifeq ($(CONFIG_TARGET_PRODUCT_BIXI),y)
+dtbo-y := bixi-peach-cnss-v8.dtbo
+else ifeq ($(CONFIG_TARGET_PRODUCT_DADA),y)
+dtbo-y := dada-peach-cnss-v8.dtbo
+else ifeq ($(CONFIG_TARGET_PRODUCT_MIRO),y)
+dtbo-y := miro-peach-cnss-v8.dtbo
+else ifeq ($(CONFIG_TARGET_PRODUCT_NIRVANA),y)
+dtbo-y := nirvana-peach-cnss-v8.dtbo
+else ifeq ($(CONFIG_TARGET_PRODUCT_PIANO),y)
+dtbo-y := piano-peach-cnss-v8.dtbo
+else ifeq ($(CONFIG_TARGET_PRODUCT_WARSAW),y)
+dtbo-y := warsaw-kiwi-cnss-v8.dtbo
+else ifeq ($(CONFIG_TARGET_PRODUCT_XUANYUAN),y)
+dtbo-y := xuanyuan-peach-cnss-v8.dtbo
+else
 ifeq ($(CONFIG_ARCH_ART),y)
 dtbo-y += art-atp-fig.dtbo
 dtbo-y += art-cdp-fig.dtbo
@@ -213,6 +232,7 @@ endif
 
 ifeq ($(TARGET_SUPPORT),sa510m)
 dtbo-y += sa510m-cnss.dtbo
+endif
 endif
 
 always-y	:= $(dtb-y) $(dtbo-y)

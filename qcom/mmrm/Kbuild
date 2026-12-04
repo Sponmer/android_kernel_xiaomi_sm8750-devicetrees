@@ -1,3 +1,6 @@
+ifeq ($(CONFIG_TARGET_PRODUCT_HAOTIAN),y)
+dtbo-y := sun/sun-mmrm.dtbo
+else
 ifeq ($(CONFIG_ARCH_TUNA), y)
 dtbo-y += tuna/tuna-mmrm.dtbo
 dtbo-y += tuna/tuna-mmrm-test.dtbo
@@ -37,6 +40,7 @@ dtbo-y += waipio/waipio-mmrm.dtbo
 dtbo-y += waipio/waipio-mmrm-test.dtbo
 dtbo-y += waipio/waipio-v2-mmrm.dtbo
 dtbo-y += waipio/waipio-v2-mmrm-test.dtbo
+endif
 endif
 
 always-y	:= $(dtb-y) $(dtbo-y)

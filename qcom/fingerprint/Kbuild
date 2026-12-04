@@ -1,9 +1,14 @@
+ifeq ($(CONFIG_TARGET_PRODUCT_HAOTIAN),y)
+# Haotian describes these devices in its main board overlay.
+dtbo-y :=
+else
 ifeq ($(CONFIG_ARCH_CANOE), y)
 dtbo-y += canoe-fingerprint.dtbo
 endif
 
 ifeq ($(CONFIG_ARCH_SUN), y)
 dtbo-y += sun-fingerprint.dtbo
+endif
 endif
 
 always-y	:= $(dtb-y) $(dtbo-y)

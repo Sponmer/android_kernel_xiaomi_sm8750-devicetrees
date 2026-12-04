@@ -1,3 +1,7 @@
+ifeq ($(CONFIG_TARGET_PRODUCT_HAOTIAN),y)
+# Haotian describes these devices in its main board overlay.
+dtbo-y :=
+else
 ifeq ($(CONFIG_ARCH_SUN),y)
 dtbo-y += nxp/sun-nfc.dtbo \
           nxp/sun-nfc-cdp.dtbo \
@@ -32,7 +36,7 @@ ifeq ($(CONFIG_ARCH_RAVELIN),y)
 dtbo-y += nxp/ravelin-nfc.dtbo
 dtbo-y += nxp/montague-hsp-idp-nfc.dtbo
 endif
-
+endif
 
 always-y        := $(dtb-y) $(dtbo-y)
 subdir-y        := $(dts-dirs)

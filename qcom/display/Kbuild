@@ -1,3 +1,22 @@
+ifeq ($(CONFIG_TARGET_PRODUCT_HAOTIAN),y)
+dtbo-y := display/haotian-sde-display-mtp-overlay.dtbo
+else ifeq ($(CONFIG_TARGET_PRODUCT_ANNIBALE),y)
+dtbo-y := display/annibale-sde-display-mtp-overlay.dtbo
+else ifeq ($(CONFIG_TARGET_PRODUCT_BIXI),y)
+dtbo-y := display/bixi-sde-display-mtp-overlay.dtbo
+else ifeq ($(CONFIG_TARGET_PRODUCT_DADA),y)
+dtbo-y := display/dada-sde-display-mtp-overlay.dtbo
+else ifeq ($(CONFIG_TARGET_PRODUCT_MIRO),y)
+dtbo-y := display/miro-sde-display-mtp-overlay.dtbo
+else ifeq ($(CONFIG_TARGET_PRODUCT_NIRVANA),y)
+dtbo-y := display/nirvana-sde-display-mtp-overlay.dtbo
+else ifeq ($(CONFIG_TARGET_PRODUCT_PIANO),y)
+dtbo-y := display/piano-sde-display-mtp-overlay.dtbo
+else ifeq ($(CONFIG_TARGET_PRODUCT_WARSAW),y)
+dtbo-y := display/warsaw/warsaw-sde-display-mtp-overlay.dtbo
+else ifeq ($(CONFIG_TARGET_PRODUCT_XUANYUAN),y)
+dtbo-y := display/xuanyuan-sde-display-mtp-overlay.dtbo
+else
 ifneq ($(CONFIG_ARCH_QTI_VM), y)
 dtbo-$(CONFIG_ARCH_SUN) += display/sun-sde.dtbo \
 		display/sun-sde-display-cdp-overlay.dtbo \
@@ -66,6 +85,7 @@ dtbo-$(CONFIG_ARCH_TUNA) += display/trustedvm-kera-sde-display-atp-overlay.dtbo 
 		display/trustedvm-kera-sde-display-qrd-overlay.dtbo \
 		display/trustedvm-kera-sde-display-rumi-overlay.dtbo \
 		display/trustedvm-kera-sde-display-rcm-overlay.dtbo
+endif
 endif
 
 always-y    := $(dtb-y) $(dtbo-y)

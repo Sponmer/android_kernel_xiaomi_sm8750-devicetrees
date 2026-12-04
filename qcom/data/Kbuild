@@ -1,3 +1,8 @@
+ifeq ($(CONFIG_TARGET_PRODUCT_HAOTIAN),y)
+dtbo-y := sun-ipa.dtbo \
+	smem-mailbox.dtbo \
+	haotian-tiantong-overlay.dtbo
+else
 ifeq ($(CONFIG_ARCH_SUN),y)
 dtbo-y += sun-ipa.dtbo
 dtbo-y += smem-mailbox.dtbo
@@ -43,6 +48,7 @@ endif
 ifeq ($(CONFIG_ARCH_KERA),y)
 dtbo-y += kera-ipa.dtbo
 dtbo-y += kera-smem-mailbox.dtbo
+endif
 endif
 
 always-y	:= $(dtb-y) $(dtbo-y)

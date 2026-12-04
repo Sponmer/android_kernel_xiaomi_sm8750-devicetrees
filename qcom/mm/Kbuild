@@ -1,3 +1,6 @@
+ifeq ($(CONFIG_TARGET_PRODUCT_HAOTIAN),y)
+dtbo-y := hw_fence/sun-hw-fence.dtbo
+else
 ifeq ($(CONFIG_ARCH_SUN), y)
 	dtbo-y += hw_fence/sun-hw-fence.dtbo \
 		sun-mm-cdp-kiwi-overlay.dtbo \
@@ -24,6 +27,7 @@ ifeq ($(CONFIG_ARCH_SUN), y)
 		sun-mm-rcm-kiwi-v8-overlay.dtbo \
 		sun-mm-rcm-v8-overlay.dtbo \
 		sun-mm-cdp-no-display-overlay.dtbo
+endif
 endif
 
 always-y    := $(dtb-y) $(dtbo-y)

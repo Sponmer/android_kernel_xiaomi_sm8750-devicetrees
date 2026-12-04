@@ -39,6 +39,8 @@ SUN_BOARDS += \
 		sun-qrd-sku2-v8-overlay.dtbo \
 		sun-rcm-kiwi-overlay.dtbo \
 		sun-rcm-kiwi-v8-overlay.dtbo \
+		haotian-sm8750-overlay.dtbo \
+		warsaw-sm8750-overlay.dtbo \
 		sun-rcm-overlay.dtbo \
 		sun-rcm-v8-overlay.dtbo \
 		sun-atp-overlay.dtbo \
@@ -51,6 +53,7 @@ sun-dtb-$(CONFIG_ARCH_SUN) += \
 	$(call add-overlays, $(SUN_BOARDS) $(NOAPQ_SUN_BOARDS),$(SUN_BASE_DTB))\
 	$(call add-overlays, $(SUN_BOARDS) $(APQ_SUN_BOARDS),$(SUN_APQ_BASE_DTB))
 sun-overlays-dtb-$(CONFIG_ARCH_SUN) += $(SUN_BOARDS) $(NOAPQ_SUN_BOARDS) $(SUN_BASE_DTB) $(SUN_APQ_BASE_DTB)
+
 
 TUNA_BASE_DTB += tuna.dtb tuna7.dtb
 TUNA_APQ_BASE_DTB += tunap.dtb
@@ -436,3 +439,34 @@ always-y        := $(dtb-y)
 subdir-y        := $(dts-dirs)
 subdir-y        += audio bt camera data display dsp eSE eva fingerprint graphics mm mmrm nfc synx video wlan
 clean-files     := *.dtb *.dtbo
+
+# Keep the inline techpack build from d5c8e1a8. LOS merges these independent
+# overlays by SoC/board IDs after Kbuild; do not pre-compose boot inputs here.
+XIAOMI_SM8750_OVERLAY :=
+ifeq ($(CONFIG_TARGET_PRODUCT_HAOTIAN),y)
+XIAOMI_SM8750_OVERLAY := haotian-sm8750-overlay.dtbo
+else ifeq ($(CONFIG_TARGET_PRODUCT_ANNIBALE),y)
+XIAOMI_SM8750_OVERLAY := annibale-sm8750-overlay.dtbo
+else ifeq ($(CONFIG_TARGET_PRODUCT_BIXI),y)
+XIAOMI_SM8750_OVERLAY := bixi-sm8750-overlay.dtbo
+else ifeq ($(CONFIG_TARGET_PRODUCT_DADA),y)
+XIAOMI_SM8750_OVERLAY := dada-sm8750-overlay.dtbo
+else ifeq ($(CONFIG_TARGET_PRODUCT_MIRO),y)
+XIAOMI_SM8750_OVERLAY := miro-sm8750-overlay.dtbo
+else ifeq ($(CONFIG_TARGET_PRODUCT_NIRVANA),y)
+XIAOMI_SM8750_OVERLAY := nirvana-sm8750-overlay.dtbo
+else ifeq ($(CONFIG_TARGET_PRODUCT_PIANO),y)
+XIAOMI_SM8750_OVERLAY := piano-sm8750-overlay.dtbo
+else ifeq ($(CONFIG_TARGET_PRODUCT_WARSAW),y)
+XIAOMI_SM8750_OVERLAY := warsaw-sm8750-overlay.dtbo
+else ifeq ($(CONFIG_TARGET_PRODUCT_XUANYUAN),y)
+XIAOMI_SM8750_OVERLAY := xuanyuan-sm8750-overlay.dtbo
+endif
+
+ifneq ($(XIAOMI_SM8750_OVERLAY),)
+export DTC_FLAGS += -@
+dtb-y := $(SUN_BASE_DTB) $(SUN_APQ_BASE_DTB) $(XIAOMI_SM8750_OVERLAY)
+sun-overlays-dtb-y := $(dtb-y)
+DTB_TYPES ?= sun-overlays-
+always-y := $(dtb-y)
+endif

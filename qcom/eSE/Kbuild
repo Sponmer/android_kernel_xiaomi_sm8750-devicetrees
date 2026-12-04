@@ -1,3 +1,7 @@
+ifeq ($(CONFIG_TARGET_PRODUCT_HAOTIAN),y)
+# Haotian describes these devices in its main board overlay.
+dtbo-y :=
+else
 ifeq ($(CONFIG_ARCH_SUN),y)
 dtbo-y += sun-ese-mtp.dtbo
 dtbo-y += sun-ese-rcm-v8.dtbo
@@ -50,6 +54,7 @@ dtbo-y += kera-ese-rcm-wcn7750-ufs2.dtbo
 dtbo-y += kera-ese-rcm-wcn7750-ufs3.dtbo
 dtbo-y += kera-ese-rcm-wcn7750-ufs4.dtbo
 dtbo-y += kera-ese-rcm.dtbo
+endif
 endif
 
 always-y	:= $(dtb-y) $(dtbo-y)

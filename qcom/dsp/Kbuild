@@ -1,3 +1,6 @@
+ifeq ($(CONFIG_TARGET_PRODUCT_HAOTIAN),y)
+dtbo-y := sun/sun-dsp.dtbo
+else
 ifeq ($(CONFIG_ARCH_PINEAPPLE), y)
 ifeq ($(CONFIG_ARCH_QTI_VM), y)
 dtbo-y += pineapple/pineapple-dsp-trustedvm.dtbo
@@ -37,6 +40,8 @@ endif
 ifeq ($(CONFIG_ARCH_RAVELIN), y)
 dtbo-y += ravelin/ravelin-dsp.dtbo
 endif
+endif
+
 always-y	:= $(dtb-y) $(dtbo-y)
 subdir-y	:= $(dts-dirs)
 clean-files	:= *.dtb *.dtbo

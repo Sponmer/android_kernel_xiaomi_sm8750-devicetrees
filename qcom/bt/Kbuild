@@ -1,3 +1,6 @@
+ifeq ($(CONFIG_TARGET_PRODUCT_HAOTIAN),y)
+dtbo-y := sun-peach-bt-v8.dtbo
+else
 ifeq ($(CONFIG_ARCH_PINEAPPLE),y)
 dtbo-y += pineapple-kiwi-bt.dtbo
 endif
@@ -28,6 +31,7 @@ endif
 ifeq ($(CONFIG_ARCH_PARROT), y)
 dtbo-y += parrot-wcn3990-bt.dtbo
 dtbo-y += parrot-wcn6750-bt.dtbo
+endif
 endif
 
 always-y        := $(dtb-y) $(dtbo-y)

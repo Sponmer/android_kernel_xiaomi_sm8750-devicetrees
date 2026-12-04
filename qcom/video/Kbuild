@@ -1,3 +1,7 @@
+ifeq ($(CONFIG_TARGET_PRODUCT_HAOTIAN),y)
+dtbo-y := sun-vidc.dtbo \
+	sun-vidc-v2.dtbo
+else
 
 ifeq ($(CONFIG_ARCH_WAIPIO), y)
 dtbo-y += waipio-vidc.dtbo
@@ -24,6 +28,7 @@ endif
 
 ifeq ($(CONFIG_ARCH_KERA), y)
 dtbo-y += kera-vidc.dtbo
+endif
 endif
 
 always-y    := $(dtb-y) $(dtbo-y)
