@@ -1,4 +1,5 @@
 #include "mca.dtsi"
+#include "xiaomi-charger-common.dtsi"
 
 &tlmm {
 	charger_cp_nlpm_default: charger_cp_nlpm_default {
@@ -66,7 +67,6 @@
 		};
 	};
 };
-
 
 &qupv3_se5_i2c {
 	status = "ok";
@@ -159,16 +159,8 @@
 	};
 };
 
-&mca_adsp_glink {
-	status = "ok";
-};
-
 &battery_charger {
 	status = "disabled";
-};
-
-&mca_bc12_class {
-	status = "ok";
 };
 
 &mca_qcom_subpmic_proxy {
@@ -181,21 +173,9 @@
 	cid_gpio_int = <0x0708>;
 };
 
-&mca_protocol_core {
-	status = "ok";
-};
-
 &mca_protocol_pd_class {
 	status = "ok";
 	max_power = <90>;
-};
-
-&mca_qcom_pd_protocol {
-	status = "ok";
-};
-
-&mca_protocol_qc_class {
-	status = "ok";
 };
 
 &mca_strategy_buckchg_class {
@@ -278,12 +258,10 @@
 
 	curr_monitor_time_s = <130>;
 
-
 	drop_fcc_para =
 		"400", "500",
 		"800", "1000",
 		"65535", "1500";
-
 
 	ffc_para_atl_15_35 =
 		"4263", "15600", "12400",
@@ -293,7 +271,6 @@
 		"4523", "5880", "4116",
 		"4573", "4116", "1529";
 
-
 	ffc_para_atl_35_40 =
 		"4263", "15600", "12400",
 		"4293", "12400", "10584",
@@ -301,7 +278,6 @@
 		"4493", "8820", "5880",
 		"4523", "5880", "4116",
 		"4573", "4116", "1705";
-
 
 	ffc_para_atl_40_48 =
 		"4263", "15600", "12400",
@@ -311,7 +287,6 @@
 		"4523", "5880", "4116",
 		"4573", "4116", "1882";
 
-
 	ffc_para_lwn_15_35 =
 		"4263", "15600", "12400",
 		"4293", "12400", "10584",
@@ -319,7 +294,6 @@
 		"4493", "8820", "5880",
 		"4523", "5880", "4116",
 		"4573", "4116", "1529";
-
 
 	ffc_para_lwn_35_40 =
 		"4263", "15600", "12400",
@@ -329,7 +303,6 @@
 		"4523", "5880", "4116",
 		"4573", "4116", "1764";
 
-
 	ffc_para_lwn_40_48 =
 		"4263", "15600", "12400",
 		"4293", "12400", "10584",
@@ -338,93 +311,69 @@
 		"4523", "5880", "4116",
 		"4573", "4116", "2058";
 
-
 	ffc_stage_atl_15_35 = <0 0 0 0 0 0 0 0 0 0 0 0>;
-
 
 	ffc_stage_atl_35_40 = <0 0 0 0 0 0 0 0 0 0 0 0>;
 
-
 	ffc_stage_atl_40_48 = <0 0 0 0 0 0 0 0 0 0 0 0>;
-
 
 	ffc_stage_lwn_15_35 = <0 0 0 0 0 0 0 0 0 0 0 0>;
 
-
 	ffc_stage_lwn_35_40 = <0 0 0 0 0 0 0 0 0 0 0 0>;
 
-
 	ffc_stage_lwn_40_48 = <0 0 0 0 0 0 0 0 0 0 0 0>;
-
 
 	normal_para_atl_0_5 =
 		"4193", "1176", "882",
 		"4523", "882", "294";
 
-
 	normal_para_atl_15_35 =
 		"4263", "15600", "7056",
 		"4503", "7056", "294";
-
 
 	normal_para_atl_35_40 =
 		"4263", "15600", "7056",
 		"4503", "7056", "294";
 
-
 	normal_para_atl_40_48 =
 		"4263", "15600", "7056",
 		"4503", "7056", "294";
-
 
 	normal_para_atl_5_10 =
 		"4193", "1765", "1176",
 		"4523", "1176", "294";
 
-
 	normal_para_atl_n10_0 =
 		"4193", "882", "588",
 		"4523", "588", "294";
-
 
 	normal_para_lwn_0_5 =
 		"4193", "1176", "882",
 		"4523", "882", "294";
 
-
 	normal_para_lwn_15_35 =
 		"4263", "15600", "7056",
 		"4503", "7056", "294";
-
 
 	normal_para_lwn_35_40 =
 		"4263", "15600", "7056",
 		"4503", "7056", "294";
 
-
 	normal_para_lwn_40_48 =
 		"4263", "15600", "7056",
 		"4503", "7056", "294";
-
 
 	normal_para_lwn_5_10 =
 		"4193", "1765", "1176",
 		"4523", "1176", "294";
 
-
 	normal_para_lwn_n10_0 =
 		"4193", "882", "588",
 		"4523", "588", "294";
 
-
 	support_ichg_cutoff_priority = <0>;
 
 };
-
-&mca_strategy_pd_auth {
-	status = "ok";
-};
-
 
 &strategy_fg {
 	status = "ok";
@@ -500,18 +449,6 @@
 	drop_fv_cycle = <0>;
 };
 
-&pm8550_gpios {
-        anti_burn_mos_ctrl {
-                anti_burn_mos_ctrl_default: anti_burn_mos_ctrl_default {
-                        pins = "gpio9";
-                        function = "normal";
-                        output-enable;
-                        //drive-strength = <2>;
-                        power-source = <0>;
-                };
-        };
-};
-
 &connector_antiburn {
 	status = "ok";
 	pinctrl-names = "default";
@@ -553,14 +490,6 @@
 	800 100
 	65536 200>;
 	enable_fv_dec_by_cc = <1>;
-};
-
-&soc_limit {
-	status = "ok";
-};
-
-&mca_path_control {
-	status = "ok";
 };
 
 &mca_lpd_detect {
@@ -706,14 +635,6 @@
 	status = "ok";
 };
 
-&mca_qcom_sysfs {
-	status = "ok";
-};
-
-&mca_business_battery {
-	status = "ok";
-};
-
 &mca_business_charger {
 	support-wls = <1>;
 	status = "ok";
@@ -729,11 +650,6 @@
 	status = "ok";
 	wireless-num = <1>;
 	wireless-dir-list = "wireless_master";
-};
-
-&mca_charge_interface
-{
-	status = "ok";
 };
 
 &mca_charger_thermal
@@ -1190,11 +1106,6 @@
 		10  16
 		10  16
 	>;
-};
-
-&charger_partition
-{
-	status = "ok";
 };
 
 &mca_vbat_ovp_mon {

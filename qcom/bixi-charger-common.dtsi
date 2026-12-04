@@ -1,4 +1,5 @@
 #include "mca.dtsi"
+#include "xiaomi-charger-common.dtsi"
 
 &tlmm {
 	charger_cp_int_default: charger_cp_int_default {
@@ -147,14 +148,6 @@
 	};
 };
 
-&mca_adsp_glink {
-	status = "ok";
-};
-
-&mca_bc12_class {
-	status = "ok";
-};
-
 &mca_qcom_subpmic_proxy {
 	status = "ok";
 	otg_boost_src = <2>;
@@ -165,22 +158,10 @@
 	cid_gpio_int = <0x0708>;
 };
 
-&mca_protocol_core {
-	status = "ok";
-};
-
 &mca_protocol_pd_class {
 	status = "ok";
 	support_mode = <2>;
 	max_power = <67>;
-};
-
-&mca_qcom_pd_protocol {
-	status = "ok";
-};
-
-&mca_protocol_qc_class {
-	status = "ok";
 };
 
 &mca_strategy_buckchg_class {
@@ -349,7 +330,6 @@
 		"4573", "4482", "1681";
 	base_ffc_stage_para40_48 = <0 1 0 0 0 0 0 0>;
 
-
 	/* -------------------- base_batt_para_atl end -------------------- */
 
 	/* -------------------- flip_batt_para_atl start -------------------- */
@@ -403,11 +383,6 @@
 
 	/* -------------------- flip_batt_para_atl end -------------------- */
 };
-
-&mca_strategy_pd_auth {
-	status = "ok";
-};
-
 
 &strategy_fg {
 	status = "ok";
@@ -511,18 +486,6 @@
 		"40", "0", "61", "693";
 };
 
-&pm8550_gpios {
-        anti_burn_mos_ctrl {
-                anti_burn_mos_ctrl_default: anti_burn_mos_ctrl_default {
-                        pins = "gpio9";
-                        function = "normal";
-                        output-enable;
-                        //drive-strength = <2>;
-                        power-source = <0>;
-                };
-        };
-};
-
 &connector_antiburn {
 	status = "ok";
 	pinctrl-names = "default";
@@ -562,14 +525,6 @@
 	enable_fv_dec_by_cc = <1>;
 };
 
-&soc_limit {
-	status = "ok";
-};
-
-&mca_path_control {
-	status = "ok";
-};
-
 &mca_lpd_detect {
 	status = "ok";
 };
@@ -592,7 +547,6 @@
 	support-base-flip;
 	pmic_fv_compensation = <10>;
 };
-
 
 &mca_parallel_cyclecount_para {
 	batt_para =
@@ -810,7 +764,6 @@
 		"4573", "4482", "1681";
 	base_ffc_stage_para40_48 = <0 1 0 0 0 0 0 0>;
 
-
 	/* -------------------- base_batt_para_atl end -------------------- */
 
 	/* -------------------- flip_batt_para_atl start -------------------- */
@@ -877,14 +830,6 @@
 	status = "ok";
 };
 
-&mca_qcom_sysfs {
-	status = "ok";
-};
-
-&mca_business_battery {
-	status = "ok";
-};
-
 &mca_business_charger {
 	support-wls = <1>;
 	cp_type = <1>;
@@ -907,11 +852,6 @@
 	status = "ok";
 	wireless-num = <1>;
 	wireless-dir-list = "wireless_master";
-};
-
-&mca_charge_interface
-{
-	status = "ok";
 };
 
 &mca_charger_thermal
@@ -1068,11 +1008,6 @@
 		"55", "65535", "2", "2", "0", "4060", "61", "null";
 };
 
-&charger_partition
-{
-	status = "ok";
-};
-
 &mca_ibat_ocp_mon {
 	status = "ok";
 	compatible = "mca,ibat_ocp_monitor";
@@ -1182,7 +1117,6 @@
 		135  50
 		135  82
 	>;
-
 
 	params_double_coil_30W = /bits/ 8 <
 		128  40

@@ -1,4 +1,5 @@
 #include "mca.dtsi"
+#include "xiaomi-charger-common.dtsi"
 &tlmm {
 	charger_cp_nlpm_default: charger_cp_nlpm_default {
 		mux {
@@ -83,32 +84,20 @@
 		vout_threshold = <3450>;
 	};
 };
-&mca_adsp_glink {
-	status = "ok";
-};
-&mca_bc12_class {
-	status = "ok";
-};
+
 &mca_qcom_subpmic_proxy {
 	status = "ok";
 	otg_boost_src = <0>;
 	mi,support-cid = <1>;
 	cid_gpio_int = <0x0708>;
 };
-&mca_protocol_core {
-	status = "ok";
-};
+
 &mca_protocol_pd_class {
 	status = "ok";
 	max_power = <100>;
 	disable-low-power-fix;
 };
-&mca_qcom_pd_protocol {
-	status = "ok";
-};
-&mca_protocol_qc_class {
-	status = "ok";
-};
+
 &mca_strategy_buckchg_class {
 	status = "ok";
 	support_reverse_quick_charge;
@@ -284,9 +273,7 @@
 		"4560", "6608", "2230";
 	/* -------------------- batt_para_cos end -------------------- */
 };
-&mca_strategy_pd_auth {
-	status = "ok";
-};
+
 &strategy_fg {
 	status = "ok";
 	fg_type = <0>;
@@ -386,17 +373,7 @@
 	support-fast-mode-when-charging = <1>;
 	fast-mode-charging-times = <7200>;
 };
-&pm8550_gpios {
-		anti_burn_mos_ctrl {
-				anti_burn_mos_ctrl_default: anti_burn_mos_ctrl_default {
-						pins = "gpio9";
-						function = "normal";
-						output-enable;
-						//drive-strength = <2>;
-						power-source = <0>;
-				};
-		};
-};
+
 &connector_antiburn {
 	status = "ok";
 	pinctrl-names = "default";
@@ -434,18 +411,7 @@
 	enable_fv_dec_by_cc = <1>;
 	smart_bypass_support = <1>;
 };
-&soc_limit {
-	status = "ok";
-};
-&mca_path_control {
-	status = "ok";
-};
-&mca_qcom_sysfs {
-	status = "ok";
-};
-&mca_business_battery {
-	status = "ok";
-};
+
 &mca_business_charger {
 	support-wls = <0>;
 	status = "ok";
@@ -455,10 +421,7 @@
 	cp-num = <1>;
 	cp-dir-list = "cp_master";
 };
-&mca_charge_interface
-{
-	status = "ok";
-};
+
 &mca_charger_thermal
 {
 	status = "ok";
@@ -565,10 +528,7 @@
 		"48", "55", "2", "2", "4130", "4070", "413", "null",
 		"55", "65535", "2", "2", "0", "4070", "413", "null";
 };
-&charger_partition
-{
-	status = "ok";
-};
+
 &mca_vbat_ovp_mon {
 	vbat_ovp_threshold_ffc = <4550>;
 	vbat_ovp_threshold_normal = <4520>;

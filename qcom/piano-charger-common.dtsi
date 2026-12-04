@@ -1,4 +1,5 @@
 #include "mca.dtsi"
+#include "xiaomi-charger-common.dtsi"
 
 &tlmm {
 	charger_cp_int_master: charger_cp_int_master {
@@ -215,7 +216,6 @@
 	};
 };
 
-
 &qupv3_se11_i2c {
 	status = "ok";
 	#address-cells = <1>;
@@ -279,14 +279,6 @@
 	};
 };
 
-&mca_adsp_glink {
-	status = "ok";
-};
-
-&mca_bc12_class {
-	status = "ok";
-};
-
 &mca_qcom_subpmic_proxy {
 	status = "ok";
 	otg_boost_src = <0>;
@@ -295,23 +287,11 @@
 	cid_gpio_int = <0x0708>;
 };
 
-&mca_protocol_core {
-	status = "ok";
-};
-
 &mca_protocol_pd_class {
 	status = "ok";
 	support_mode = <2>;
 	max_power = <67>;
 	keep-report-max-power;
-};
-
-&mca_qcom_pd_protocol {
-	status = "ok";
-};
-
-&mca_protocol_qc_class {
-	status = "ok";
 };
 
 &mca_strategy_wireless_revchg_class {
@@ -494,11 +474,6 @@
 	/* -------------------- batt_para_lwn end -------------------- */
 };
 
-&mca_strategy_pd_auth {
-	status = "ok";
-};
-
-
 &strategy_fg {
 	status = "ok";
 	fg_type = <1>;
@@ -552,18 +527,6 @@
 		"35", "2", "226", "1582";
 };
 
-&pm8550_gpios {
-        anti_burn_mos_ctrl {
-                anti_burn_mos_ctrl_default: anti_burn_mos_ctrl_default {
-                        pins = "gpio9";
-                        function = "normal";
-                        output-enable;
-                        //drive-strength = <2>;
-                        power-source = <0>;
-                };
-        };
-};
-
 &connector_antiburn {
 	status = "ok";
 	pinctrl-names = "default";
@@ -600,23 +563,7 @@
 	enable_fv_dec_by_cc = <1>;
 };
 
-&soc_limit {
-	status = "ok";
-};
-
-&mca_path_control {
-	status = "ok";
-};
-
 &mca_lpd_detect {
-	status = "ok";
-};
-
-&mca_qcom_sysfs {
-	status = "ok";
-};
-
-&mca_business_battery {
 	status = "ok";
 };
 
@@ -630,11 +577,6 @@
 	status = "ok";
 	cp-num = <1>;
 	cp-dir-list = "cp_master";
-};
-
-&mca_charge_interface
-{
-	status = "ok";
 };
 
 &mca_charger_thermal
@@ -721,11 +663,6 @@
 		"35", "48", "0", "2", "7000", "4550", "1582", "null",
 		"48", "60", "2", "2", "2260", "4100", "226", "null",
 		"60", "65535", "2", "2", "0", "4100", "226", "null";
-};
-
-&charger_partition
-{
-	status = "ok";
 };
 
 &mca_ibat_ocp_mon {
