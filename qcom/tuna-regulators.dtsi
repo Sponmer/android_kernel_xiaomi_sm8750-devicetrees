@@ -317,7 +317,8 @@
 			<RPMH_REGULATOR_MODE_LPM
 			 RPMH_REGULATOR_MODE_HPM>;
 		qcom,mode-threshold-currents = <0 10000>;
-		status = "disabled";
+		/*ldob14/L14B is using need open*/
+		status = "ok";
 
 		L14B: pmxr2230_l14: vreg-pmxr2230-l14 {
 			regulator-name = "pmxr2230_l14";
