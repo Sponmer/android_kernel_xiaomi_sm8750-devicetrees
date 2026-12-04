@@ -1,4 +1,4 @@
-#include "sun-sde-display.dtsi"
+#include "sun-sde-display-xiaomi.dtsi"
 #include "dsi-panel-o1-42-02-0a-dsc-cmd.dtsi"
 #include "dsi-panel-o1-38-0c-0b-dsc-cmd.dtsi"
 #include "dsi-panel-nt37801-dsc-wqhd-plus-video.dtsi"

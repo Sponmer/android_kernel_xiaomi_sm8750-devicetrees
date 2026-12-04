@@ -238,5 +238,5 @@ qcom,mdss-dsc-bit-per-component = <10>;
 qcom,mdss-dsc-bit-per-pixel = <8>;
 qcom,mdss-dsc-block-prediction-enable;
 /*patrial update*/
-qcom,panel-roi-alignment = <1280 12 1280 12 1280 24>;
+qcom,panel-roi-alignment = <1280 12 1280 12 1280 48>;
 qcom,partial-update-enabled = "single_roi";
