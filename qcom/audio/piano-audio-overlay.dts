@@ -3942,3 +3942,7 @@
 &lpass_bt_swr {
 	status = "ok";
 };
+
+&adsp_loader {
+	status = "ok";
+};
