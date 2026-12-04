@@ -504,3 +504,44 @@
 		cell-index = <0x02>;
 	};
 };
+
+&L2M {
+	qcom,init-voltage = <1056000>;
+	regulator-min-microvolt = <1056000>;
+	regulator-max-microvolt = <1056000>;
+};
+
+&L4M {
+	qcom,init-voltage = <2800000>;
+	regulator-min-microvolt = <2800000>;
+	regulator-max-microvolt = <2800000>;
+};
+
+&L5M {
+	qcom,init-voltage = <1800000>;
+	regulator-min-microvolt = <1800000>;
+	regulator-max-microvolt = <1800000>;
+};
+
+&L6M {
+	qcom,init-voltage = <2200000>;
+	regulator-min-microvolt = <2200000>;
+	regulator-max-microvolt = <2200000>;
+};
+
+&L7M {
+	qcom,init-voltage = <3104000>;
+	regulator-min-microvolt = <3104000>;
+	regulator-max-microvolt = <3104000>;
+};
+
+&L1I {
+	qcom,init-voltage = <1172000>;
+	regulator-min-microvolt = <1172000>;
+	regulator-max-microvolt = <1172000>;
+};
+
+&BOB2 {
+	regulator-min-microvolt = <2704000>;
+	regulator-max-microvolt = <3296000>;
+};

@@ -108,7 +108,7 @@
 		cp-int= <&tlmm 68 0>;
 		pinctrl-names = "default";
 		pinctrl-0 =  <&charger_cp_int_default>;
-		bat-ovp-threshold = <4800>;
+		bat-ovp-threshold = <4950>;
 		bat-ovp-alarm-threshold = <4600>;
 		bus-ovp-threshold = <13000 13000>;
 		bus-ocp-threshold = <4000 4000>;
@@ -122,7 +122,7 @@
 		ic_role = <1>;
 		reg = <0x6c>;
 		cp-int= <&tlmm 54 0>;
-		bat-ovp-threshold = <4800>;
+		bat-ovp-threshold = <4950>;
 		bat-ovp-alarm-threshold = <4600>;
 		bus-ovp-threshold = <13000 13000>;
 		bus-ocp-threshold = <4000 4000>;
@@ -553,6 +553,8 @@
 &smart_charge {
 	status = "ok";
 	cell_type = <1>;
+	/delete-property/ support_csd;
+	support_csd_2p0 = <0>;
 	support_cc_ichg;
 	cc_ichg_cfg = </* cyclecount delta_ichg*/
 	800 100
