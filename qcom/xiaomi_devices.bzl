@@ -52,11 +52,15 @@ def _xiaomi_dt_device(
 # overlays here once the corresponding device DTS files are imported.
 XIAOMI_SM8750_DT_DEVICES = {
     "annibale": _xiaomi_dt_device(
+        excluded_dtbo_list = [
+            "qcom/bt/sun-peach-bt-v8.dtbo",
+        ],
         dtbo_list = [
             # keep sorted
             "annibale-sm8750-overlay.dtbo",
             "qcom/audio/annibale-audio-overlay.dtbo",
             "qcom/audio/annibale-sun-audio.dtbo",
+            "qcom/bt/sun-kiwi-bt-v8.dtbo",
             "qcom/camera/annibale-sm8750-camera-sensor.dtbo",
             "qcom/camera/annibale-sun-camera.dtbo",
             "qcom/display/display/annibale-sde-display-mtp-overlay.dtbo",
@@ -134,10 +138,14 @@ XIAOMI_SM8750_DT_DEVICES = {
         ],
     ),
     "warsaw": _xiaomi_dt_device(
+        excluded_dtbo_list = [
+            "qcom/bt/sun-peach-bt-v8.dtbo",
+        ],
         dtbo_list = [
             # keep sorted
             "qcom/audio/warsaw-audio-overlay.dtbo",
             "qcom/audio/warsaw-sun-audio.dtbo",
+            "qcom/bt/sun-kiwi-bt-v8.dtbo",
             "qcom/camera/warsaw-sm8750-camera-sensor.dtbo",
             "qcom/camera/warsaw-sun-camera.dtbo",
             "qcom/display/display/warsaw/warsaw-sde-display-mtp-overlay.dtbo",
