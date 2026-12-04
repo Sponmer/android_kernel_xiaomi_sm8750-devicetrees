@@ -88,6 +88,7 @@
 		byte_length = /bits/ 8 <6>;
 		record_voltage = /bits/ 8 <0xb2 0x0c 0x66 0x0d 0x88 0x13>;
 		support-version-compatible;
+		support_new_soc_smooth;
 		status = "ok";
 	};
 
@@ -177,7 +178,8 @@
 
 &mca_strategy_buckchg_class {
 	status = "ok";
-	pmic_fv_compensation = <25>;
+	pmic_fv_compensation = <0>;
+	drop_fv_cycle = <0>;
 	ffc_temp_low = <15>;
 	ffc_temp_high = <48>;
 };
@@ -185,12 +187,12 @@
 &mca_strategy_quick_charge {
 	status = "ok";
 	cp_type = <0>;
-	min_vbat = <3000>;
+	min_vbat = <3100>;
 	max_vbat = <4490>;
 	div_delta_volt = <300 300 600>;
-	div_single_curr = <4500 11000 15600>;
-	div_max_curr = <5000 12000 15600>;
-	ibus_compensation = <600 300 200>;
+	div_single_curr = <4500 11000 15500>;
+	div_max_curr = <5000 12000 15500>;
+	ibus_compensation = <0 0 0>;
 	max_power = <90000>;
 	qc_normal_charge_fv = <4510>;
 	pps_taper_vol_hys = <2>;
@@ -205,83 +207,168 @@
 	curr_monitor_time_s = <120>;
 	support_cancel_compensation;
 	max_vbat_threshold = <4500>;
+	support_ichg_cutoff_priority = <0>;
+	drop_fv_cycle = <0>;
+	drop_fcc_para = "400", "500", "800", "1000", "65535", "1500";
 
 	vstep_para =
 		"1", "800", "2000", "0", "2",
 		"2", "800", "2000", "0", "4",
-		"4", "800", "8000", "0", "25",
-		"4", "800", "4000", "0", "17",
-		"4", "800", "2000", "0", "8",
-		"4", "800", "1200", "0", "5",
-		"4", "800", "800", "0", "2";
+		"4", "800", "8000", "0", "10",
+		"4", "800", "6000", "0", "5",
+		"4", "800", "4000", "0", "2";
 
 	batt_para =
 		"0", "atl", "temp_para1",
 		"0", "lwn", "temp_para2";
 	/* temp_low, temp_high, low_temp_hys, high_temp_hys, max_current, normal_fv, ffc_fv,volt_para_name stage_para_name*/
 	temp_para1 =
-		"-65535", "10", "0", "0", "0", "4100", "4100", "null", "null", "null", "null",
-		"10", "15", "0", "0", "6216",  "4530", "4530", "normal_volt_para1_1", "null", "null", "null",
+		"-65535", "-10", "0", "0", "0", "4530", "4530", "null", "null", "null", "null",
+		"-10", "0", "0", "0", "0", "4530", "4530", "normal_para_atl_n10_0", "null", "null", "null",
+		"0", "5", "0", "0", "0", "4530", "4530", "normal_para_atl_0_5", "null", "null", "null",
+		"5", "10", "0", "0", "0", "4530", "4530", "normal_para_atl_5_10", "null", "null", "null",
+		"10", "15", "0", "0", "6216", "4530", "4530", "normal_volt_para1_1", "null", "null", "null",
 		"15", "20", "0", "0", "12250", "4510", "4580", "normal_volt_para1_2", "ffc_volt_para1_2", "null", "ffc_stage_para1_2",
-		"20", "48", "2", "2", "15600", "4510", "4580", "normal_volt_para1_3", "ffc_volt_para1_3", "null", "ffc_stage_para1_3",
+		"20", "35", "2", "2", "15500", "4510", "4580", "normal_volt_para1_3", "ffc_volt_para1_3", "null", "ffc_stage_para1_3",
+		"35", "40", "2", "2", "15500", "4510", "4580", "normal_volt_para1_4", "ffc_volt_para1_4", "null", "ffc_stage_para1_4",
+		"40", "48", "2", "2", "15500", "4510", "4580", "normal_volt_para1_5", "ffc_volt_para1_5", "null", "ffc_stage_para1_5",
 		"48", "65535", "0", "0", "0", "4100", "4100", "null", "null", "null", "null";
 
+	normal_para_atl_n10_0 =
+		"4193", "777", "518",
+		"4523", "588", "259";
+
+	normal_para_atl_0_5 =
+		"4193", "1036", "777",
+		"4523", "777", "259";
+
+	normal_para_atl_5_10 =
+		"4193", "1554", "1036",
+		"4523", "1036", "259";
+
 	normal_volt_para1_1 =
-		"4200", "6216", "5180",
-		"4523", "5180", "800";
+		"4193", "6216", "5180",
+		"4523", "5180", "259";
 
 	normal_volt_para1_2 =
-		"4250", "12250", "6216",
-		"4503", "6216", "800";
+		"4243", "12250", "6216",
+		"4503", "6216", "259";
 	ffc_volt_para1_2 =
-		"4250", "12250", "9324",
-		"4400", "9324", "7770",
-		"4500", "7770", "6216",
-		"4573", "6216", "984";
+		"4243", "12250", "9324",
+		"4393", "9324", "7770",
+		"4493", "7770", "6216",
+		"4580", "6216", "984";
 	ffc_stage_para1_2 = <0 1 0 0 0 0 0 0>;
 
 	normal_volt_para1_3 =
-		"4320", "15600", "6216",
-		"4503", "6216", "800";
+		"4313", "15500", "6216",
+		"4503", "6216", "259";
 	ffc_volt_para1_3 =
-		"4320", "15600", "12400",
-		"4350", "12400", "9324",
-		"4400", "9324", "7770",
-		"4500", "7770", "6216",
-		"4573", "6216", "2000";
-	ffc_stage_para1_3 = <0 0 0 0 0 0 0 0 0 0>;
+		"4313", "15500", "12400",
+		"4343", "12400", "9324",
+		"4393", "9324", "7770",
+		"4493", "7770", "5400",
+		"4523", "5400", "3780",
+		"4580", "3780", "1295";
+	ffc_stage_para1_3 = <0 0 0 0 0 0 0 0 0 0 0 0>;
+
+	normal_volt_para1_4 =
+		"4313", "15500", "6216",
+		"4503", "6216", "259";
+	ffc_volt_para1_4 =
+		"4313", "15500", "12400",
+		"4343", "12400", "9324",
+		"4393", "9324", "7770",
+		"4493", "7770", "5400",
+		"4523", "5400", "3780",
+		"4580", "3780", "1502";
+	ffc_stage_para1_4 = <0 0 0 0 0 0 0 0 0 0 0 0>;
+
+	normal_volt_para1_5 =
+		"4313", "15500", "6216",
+		"4503", "6216", "800";
+	ffc_volt_para1_5 =
+		"4313", "15500", "12400",
+		"4343", "12400", "9324",
+		"4393", "9324", "7770",
+		"4493", "7770", "5400",
+		"4523", "5400", "3780",
+		"4580", "3780", "1709";
+	ffc_stage_para1_5 = <0 0 0 0 0 0 0 0 0 0 0 0>;
 
 	temp_para2 =
-		"-65535", "10", "0", "0", "0", "4100", "4100", "null", "null", "null", "null",
-		"10", "15", "0", "0", "6216",  "4530", "4530", "normal_volt_para2_1", "null", "null", "null",
+		"-65535", "-10", "0", "0", "0", "4530", "4530", "null", "null", "null", "null",
+		"-10", "0", "0", "0", "0", "4530", "4530", "normal_para_lwn_n10_0", "null", "null", "null",
+		"0", "5", "0", "0", "0", "4530", "4530", "normal_para_lwn_0_5", "null", "null", "null",
+		"5", "10", "0", "0", "0", "4530", "4530", "normal_para_lwn_5_10", "null", "null", "null",
+		"10", "15", "0", "0", "6216", "4530", "4530", "normal_volt_para2_1", "null", "null", "null",
 		"15", "20", "0", "0", "12250", "4510", "4580", "normal_volt_para2_2", "ffc_volt_para2_2", "null", "ffc_stage_para2_2",
-		"20", "48", "2", "2", "15600", "4510", "4580", "normal_volt_para2_3", "ffc_volt_para2_3", "null", "ffc_stage_para2_3",
+		"20", "35", "2", "2", "15500", "4510", "4580", "normal_volt_para2_3", "ffc_volt_para2_3", "null", "ffc_stage_para2_3",
+		"35", "40", "2", "2", "15500", "4510", "4580", "normal_volt_para2_4", "ffc_volt_para2_4", "null", "ffc_stage_para2_4",
+		"40", "48", "2", "2", "15500", "4510", "4580", "normal_volt_para2_5", "ffc_volt_para2_5", "null", "ffc_stage_para2_5",
 		"48", "65535", "0", "0", "0", "4100", "4100", "null", "null", "null", "null";
 
+	normal_para_lwn_n10_0 =
+		"4193", "777", "518",
+		"4523", "588", "259";
+
+	normal_para_lwn_0_5 =
+		"4193", "1036", "777",
+		"4523", "777", "259";
+
+	normal_para_lwn_5_10 =
+		"4193", "1554", "1036",
+		"4523", "1036", "259";
+
 	normal_volt_para2_1 =
-		"4200", "6216", "5180",
-		"4523", "5180", "800";
+		"4193", "6216", "5180",
+		"4523", "5180", "259";
 
 	normal_volt_para2_2 =
-		"4250", "12250", "6216",
-		"4503", "6216", "800";
+		"4243", "12250", "6216",
+		"4503", "6216", "259";
 	ffc_volt_para2_2 =
-		"4250", "12250", "9324",
-		"4400", "9324", "7770",
-		"4500", "7770", "6216",
-		"4573", "6216", "1010";
+		"4243", "12250", "9324",
+		"4393", "9324", "7770",
+		"4493", "7770", "6216",
+		"4580", "6216", "1010";
 	ffc_stage_para2_2 = <0 1 0 0 0 0 0 0>;
 
 	normal_volt_para2_3 =
-		"4290", "15600", "6216",
-		"4503", "6216", "800";
+		"4283", "15500", "6216",
+		"4503", "6216", "259";
 	ffc_volt_para2_3 =
-		"4290", "15600", "12400",
-		"4320", "12400", "9324",
-		"4400", "9324", "7770",
-		"4500", "7770", "6216",
-		"4573", "6216", "2000";
-	ffc_stage_para2_3 = <0 0 0 0 0 0 0 0 0 0>;
+		"4283", "15500", "12400",
+		"4313", "12400", "9324",
+		"4393", "9324", "7770",
+		"4493", "7770", "5400",
+		"4523", "5400", "3780",
+		"4580", "5400", "1346";
+	ffc_stage_para2_3 = <0 0 0 0 0 0 0 0 0 0 0 0>;
+
+	normal_volt_para2_4 =
+		"4283", "15500", "6216",
+		"4503", "6216", "259";
+	ffc_volt_para2_4 =
+		"4283", "15500", "12400",
+		"4313", "12400", "9324",
+		"4393", "9324", "7770",
+		"4493", "7770", "5400",
+		"4523", "5400", "3780",
+		"4580", "3780", "1554";
+	ffc_stage_para2_4 = <0 0 0 0 0 0 0 0 0 0 0 0>;
+
+	normal_volt_para2_5 =
+		"4283", "15500", "6216",
+		"4503", "6216", "800";
+	ffc_volt_para2_5 =
+		"4283", "15500", "12400",
+		"4313", "12400", "9324",
+		"4393", "9324", "7770",
+		"4493", "7770", "5400",
+		"4523", "5400", "3780",
+		"4580", "3780", "1864";
+	ffc_stage_para2_5 = <0 0 0 0 0 0 0 0 0 0 0 0>;
 };
 
 &mca_quick_charge_batt_para_gbl {
@@ -293,7 +380,7 @@
 		"-65535", "10", "0", "0", "0", "4100", "4100", "null", "null", "null", "null",
 		"10", "15", "0", "0", "6216",  "4480", "4480", "normal_volt_para1_1", "null", "null", "null",
 		"15", "20", "0", "0", "12250", "4480", "4530", "normal_volt_para1_2", "ffc_volt_para1_2", "null", "ffc_stage_para1_2",
-		"20", "48", "2", "2", "15600", "4480", "4530", "normal_volt_para1_3", "ffc_volt_para1_3", "null", "ffc_stage_para1_3",
+		"20", "48", "2", "2", "15500", "4480", "4530", "normal_volt_para1_3", "ffc_volt_para1_3", "null", "ffc_stage_para1_3",
 		"48", "65535", "0", "0", "0", "4100", "4100", "null", "null", "null", "null";
 
 	normal_volt_para1_1 =
@@ -311,10 +398,10 @@
 	ffc_stage_para1_2 = <0 1 0 0 0 0 0 0>;
 
 	normal_volt_para1_3 =
-		"4300", "15600", "6216",
+		"4300", "15500", "6216",
 		"4473", "6216", "800";
 	ffc_volt_para1_3 =
-		"4300", "15600", "12400",
+		"4300", "15500", "12400",
 		"4350", "12400", "9324",
 		"4400", "9324", "7770",
 		"4480", "7770", "6216",
@@ -325,7 +412,7 @@
 		"-65535", "10", "0", "0", "0", "4100", "4100", "null", "null", "null", "null",
 		"10", "15", "0", "0", "6216",  "4480", "4480", "normal_volt_para2_1", "null", "null", "null",
 		"15", "20", "0", "0", "12250", "4480", "4530", "normal_volt_para2_2", "ffc_volt_para2_2", "null", "ffc_stage_para2_2",
-		"20", "48", "2", "2", "15600", "4480", "4530", "normal_volt_para2_3", "ffc_volt_para2_3", "null", "ffc_stage_para2_3",
+		"20", "48", "2", "2", "15500", "4480", "4530", "normal_volt_para2_3", "ffc_volt_para2_3", "null", "ffc_stage_para2_3",
 		"48", "65535", "0", "0", "0", "4100", "4100", "null", "null", "null", "null";
 
 	normal_volt_para2_1 =
@@ -343,10 +430,10 @@
 	ffc_stage_para2_2 = <0 1 0 0 0 0 0 0>;
 
 	normal_volt_para2_3 =
-		"4270", "15600", "6216",
+		"4270", "15500", "6216",
 		"4473", "6216", "800";
 	ffc_volt_para2_3 =
-		"4270", "15600", "12400",
+		"4270", "15500", "12400",
 		"4320", "12400", "9324",
 		"4400", "9324", "7770",
 		"4480", "7770", "6216",
@@ -422,8 +509,13 @@
 	charge-full-design = <5400>;
 	charge-full-design-gl = <5240>;
 	support_dtpt = <1>;
+	support_new_soc_smooth;
+	drop_fv_cycle = <0>;
+	fg_hightemp_vterm = <4150>;
+	support-lossless-curr-limit = <1>;
+	lossless_curr_limit = <600>;
 	support-lossless-rechg = <1>;
-	lossless_rechg_cfg = <15 47 300>;
+	lossless_rechg_cfg = <15 47 40>;
 	support_normal_force_full;
 	normal_force_full_hys = <116>;
 	extreme_cold_temp_compemsation =
@@ -457,7 +549,12 @@
 	monitor_interval = <1000>;
 	thermal-zone-name = "conn_therm";
 	thermal-zone-name2 = "conn_therm2";
-	max_temp_increase_rate = <4>; /*ntc temperature increase speed per second.*/
+	support_elaboration_anti_strategy = <1>;
+	trigger_temp = <65000>;
+	recharge_temp = <55000>;
+	comb_rate_conn_trigger_temp = <35000>;
+	comb_sensorboard_con_trigger_temp = <60000>;
+	max_temp_increase_rate = <3000>; /*ntc temperature increase speed per second.*/
 	otg_boost_src = <2>;   //BOOST_SRC_EXTERNAL
 	en_src = <0>;      //OTG_EN_BOOST
         //thermal-board-temp-name = "board_sensor_therm";
@@ -474,7 +571,9 @@
 &smart_charge {
 	status = "ok";
 	cell_type = <1>;
-	support_cc_ichg;
+	/delete-property/ support_csd;
+	support_csd_2p0 = <0>;
+	smart_bypass_support = <1>;
 	cc_ichg_cfg = </* cyclecount delta_ichg*/
 	800 100
 	65536 200>;
