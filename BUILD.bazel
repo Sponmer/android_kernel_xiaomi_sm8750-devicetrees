@@ -9,6 +9,8 @@ kernel_dtstree(
             "qcom/**/*.dtsi",
             "qcom/**/*.dts",
             "qcom/**/Makefile",
+            "qcom/**/Kbuild",
+            "qcom/**/*.mk",
             "bindings/**/*",
         ],
         exclude = [
@@ -17,6 +19,10 @@ kernel_dtstree(
             "**/*.bazel",
             "**/*.bzl",
         ],
-    ),
+    ) + [
+        "//kernel/xiaomi/sm8750-modules/qcom/opensource/camera-kernel:camera_src_headers",
+        "//kernel/xiaomi/sm8750-modules/qcom/opensource/audio-kernel:audio_common_headers",
+        "//kernel/xiaomi/sm8750-modules/qcom/opensource/synx-kernel/dt-bindings:headers",
+    ],
     visibility = ["//visibility:public"],
 )
