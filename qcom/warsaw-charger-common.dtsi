@@ -43,7 +43,7 @@
 		compatible = "ti,bq27z561_master";
 		ic_role = <0>;
 		reg = <0x55>;
-		unseal_key = /bits/ 8 <0x0b 0x02 0x02 0x55>;
+		unseal_key = /bits/ 8 <0x64 0x8d 0x17 0x25>;
 		bq,charge-full-design = <7040>;
 		soh_th = <92>;
 		cycle_th = <400>;
@@ -101,6 +101,7 @@
 &mca_protocol_pd_class {
 	status = "ok";
 	max_power = <100>;
+	disable-low-power-fix;
 };
 &mca_qcom_pd_protocol {
 	status = "ok";
@@ -173,6 +174,12 @@
 	vfc_iout_fsw_map =
 		"6000", "720",
 		"0", "480";
+	third_pps_charger_para =
+		"0x2E87", "0x00000000", "105", "1", "20000", "2000",
+		"0x2B01", "0x0000A819", "55", "1", "20000", "3500",
+		"0x2B01", "0x0000A819", "105", "1", "20000", "3500",
+		"0X22D9", "0x0000731A", "67", "1", "20000", "1500",
+		"0X22D9", "0x0000731A", "68", "1", "20000", "1500";
 
 	batt_para =
 		"0", "atl", "batt_para_atl",
@@ -181,13 +188,13 @@
 	/* -------------------- batt_para_atl start -------------------- */
 	/* temp_low, temp_high, low_temp_hys, high_temp_hys, max_current, normal_fv, ffc_fv, normal_para, ffc_para, normal_stage, ffc_stage */
 	batt_para_atl =
-		"-65535", "13", "0", "0", "0", "4100", "4100", "null", "null", "null", "null",
-		"13", "18", "0", "0", "4908", "4530", "4530", "normal_para_atl_13_18", "null", "normal_stage_atl_13_18", "null",
-		"18", "23", "0", "0", "12270", "4510", "4560", "normal_para_atl_18_23", "ffc_para_atl_18_23", "normal_stage_atl_18_23", "ffc_stage_atl_18_23",
-		"23", "35", "0", "0", "17600", "4510", "4560", "normal_para_atl_23_35", "ffc_para_atl_23_35", "normal_stage_atl_23_35", "ffc_stage_atl_23_35",
-		"35", "40", "0", "0", "17600", "4500", "4560", "normal_para_atl_35_40", "ffc_para_atl_35_40", "normal_stage_atl_35_40", "ffc_stage_atl_23_35",
-		"40", "48", "0", "2", "17600", "4490", "4560", "normal_para_atl_40_48", "ffc_para_atl_40_48", "normal_stage_atl_40_48", "ffc_stage_atl_23_35",
-		"48", "65535", "0", "0", "0", "4070", "4070", "null", "null", "null", "null";
+		"-65535", "13", "0", "1", "0", "4100", "4100", "null", "null", "null", "null",
+		"13", "18", "1", "1", "4908", "4530", "4530", "normal_para_atl_13_18", "null", "normal_stage_atl_13_18", "null",
+		"18", "23", "-1", "2", "12270", "4510", "4560", "normal_para_atl_18_23", "ffc_para_atl_18_23", "normal_stage_atl_18_23", "ffc_stage_atl_18_23",
+		"23", "35", "-1", "2", "17600", "4510", "4560", "normal_para_atl_23_35", "ffc_para_atl_23_35", "normal_stage_atl_23_35", "ffc_stage_atl_23_35",
+		"35", "40", "-1", "2", "17600", "4500", "4560", "normal_para_atl_35_40", "ffc_para_atl_35_40", "normal_stage_atl_35_40", "ffc_stage_atl_23_35",
+		"40", "48", "-1", "2", "17600", "4490", "4560", "normal_para_atl_40_48", "ffc_para_atl_40_48", "normal_stage_atl_40_48", "ffc_stage_atl_23_35",
+		"48", "65535", "1", "2", "0", "4070", "4070", "null", "null", "null", "null";
 	normal_para_atl_13_18 =
 		"3900", "4908", "3272",
 		"4530", "3272", "409";
@@ -230,13 +237,13 @@
 	/* -------------------- batt_para_cos start -------------------- */
 	/* temp_low, temp_high, low_temp_hys, high_temp_hys, max_current, volt_para_name stage_para_name */
 	batt_para_cos =
-		"-65535", "13", "0", "0", "0", "4100", "4100", "null", "null", "null", "null",
-		"13", "18", "0", "0", "4956", "4530", "4530", "normal_para_cos_13_18", "null", "normal_stage_cos_13_18", "null",
-		"18", "23", "0", "0", "12390", "4510", "4560", "normal_para_cos_18_23", "ffc_para_cos_18_23", "normal_stage_cos_13_18", "ffc_stage_cos_18_23",
-		"23", "35", "0", "0", "17600", "4510", "4560", "normal_para_cos_23_35", "ffc_para_cos_23_35", "normal_stage_cos_13_18", "ffc_stage_cos_23_35",
-		"35", "40", "0", "0", "17600", "4500", "4560", "normal_para_cos_35_40", "ffc_para_cos_35_40", "normal_stage_cos_13_18", "ffc_stage_cos_23_35",
-		"40", "48", "0", "2", "17600", "4490", "4560", "normal_para_cos_40_48", "ffc_para_cos_40_48", "normal_stage_cos_13_18", "ffc_stage_cos_23_35",
-		"48", "65535", "0", "0", "0", "4070", "4070", "null", "null", "null", "null";
+		"-65535", "13", "0", "1", "0", "4100", "4100", "null", "null", "null", "null",
+		"13", "18", "1", "1", "4956", "4530", "4530", "normal_para_cos_13_18", "null", "normal_stage_cos_13_18", "null",
+		"18", "23", "-1", "2", "12390", "4510", "4560", "normal_para_cos_18_23", "ffc_para_cos_18_23", "normal_stage_cos_13_18", "ffc_stage_cos_18_23",
+		"23", "35", "-1", "2", "17600", "4510", "4560", "normal_para_cos_23_35", "ffc_para_cos_23_35", "normal_stage_cos_13_18", "ffc_stage_cos_23_35",
+		"35", "40", "-1", "2", "17600", "4500", "4560", "normal_para_cos_35_40", "ffc_para_cos_35_40", "normal_stage_cos_13_18", "ffc_stage_cos_23_35",
+		"40", "48", "-1", "2", "17600", "4490", "4560", "normal_para_cos_40_48", "ffc_para_cos_40_48", "normal_stage_cos_13_18", "ffc_stage_cos_23_35",
+		"48", "65535", "1", "2", "0", "4070", "4070", "null", "null", "null", "null";
 	normal_para_cos_13_18 =
 		"3900", "4956", "3304",
 		"4530", "3304", "413";
@@ -417,6 +424,8 @@
 &smart_charge {
 	status = "ok";
 	cell_type = <1>;
+	/delete-property/ support_csd;
+	support_csd_2p0 = <0>;
 	support_cc_ichg;
 	support_sensechg_v2;
 	cc_ichg_cfg = </* cyclecount delta_ichg*/
