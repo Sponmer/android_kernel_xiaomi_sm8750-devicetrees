@@ -2,29 +2,29 @@ AUDIO_KERNEL_ROOT ?= $(abspath $(srctree)/../sm8750-modules/qcom/opensource/audi
 DTC_INCLUDE += $(AUDIO_KERNEL_ROOT)
 
 ifeq ($(CONFIG_TARGET_PRODUCT_HAOTIAN),y)
-dtbo-y := haotian-sun-audio.dtbo \
+dtbo-y := xiaomi-sun-audio.dtbo \
 	haotian-audio-overlay.dtbo \
 	haotian-cs40l26-overlay.dtbo
 else ifeq ($(CONFIG_TARGET_PRODUCT_ANNIBALE),y)
-dtbo-y := annibale-sun-audio.dtbo \
+dtbo-y := xiaomi-sun-audio.dtbo \
 	annibale-audio-overlay.dtbo
 else ifeq ($(CONFIG_TARGET_PRODUCT_BIXI),y)
-dtbo-y := bixi-sun-audio.dtbo \
+dtbo-y := xiaomi-sun-audio.dtbo \
 	bixi-audio-overlay.dtbo
 else ifeq ($(CONFIG_TARGET_PRODUCT_DADA),y)
-dtbo-y := dada-sun-audio.dtbo \
+dtbo-y := xiaomi-sun-audio.dtbo \
 	dada-audio-overlay.dtbo
 else ifeq ($(CONFIG_TARGET_PRODUCT_MIRO),y)
-dtbo-y := miro-sun-audio.dtbo \
+dtbo-y := xiaomi-sun-audio.dtbo \
 	miro-audio-overlay.dtbo
 else ifeq ($(CONFIG_TARGET_PRODUCT_PIANO),y)
-dtbo-y := piano-sun-audio.dtbo \
+dtbo-y := xiaomi-sun-audio.dtbo \
 	piano-audio-overlay.dtbo
 else ifeq ($(CONFIG_TARGET_PRODUCT_WARSAW),y)
-dtbo-y := warsaw-sun-audio.dtbo \
+dtbo-y := xiaomi-sun-audio.dtbo \
 	warsaw-audio-overlay.dtbo
 else ifeq ($(CONFIG_TARGET_PRODUCT_XUANYUAN),y)
-dtbo-y := xuanyuan-sun-audio.dtbo \
+dtbo-y := xiaomi-sun-audio.dtbo \
 	xuanyuan-audio-overlay.dtbo
 else
 ifeq ($(CONFIG_ARCH_PINEAPPLE), y)
