@@ -1,0 +1,87 @@
+// SPDX-License-Identifier: GPL-2.0-only
+/* Recovered hardware description from Haotian OS4.0.0.17.XOBCNXM.
+ * DTBO SHA256: c1136721ca1e0bac4b8e42f84626d341ee25a61f60d23bc899eb2d5dfa527eca
+ * Symbolic references restored from FDT fixup metadata.
+ */
+/dts-v1/;
+/plugin/;
+
+/ {
+	compatible = "qcom,sun-mtp", "qcom,sun", "qcom,sunp-mtp", "qcom,sunp", "qcom,mtp";
+	qcom,msm-id = <0x100026a 0x20000 0x27f 0x10000 0x26a 0x10000 0x27f 0x20000 0x26a 0x20000 0x100027f 0x10000 0x100026a 0x10000 0x100027f 0x20000>;
+	qcom,board-id = <0x40008 0x0>;
+	xiaomi,miboard-id = <0x1 0x0>;
+};
+
+&qupv3_hub_i2c0 {
+	status = "ok";
+
+	cs40l26_0: cs40l26@43 {
+		cirrus,f0-default = <0x208000>;
+		cirrus,vpbr-rel-rate = <0x2>;
+		cirrus,vpbr-wait = <0x1>;
+		cirrus,vpbr-atk-rate = <0x1>;
+		cirrus,vpbr-atk-step = <0x1>;
+		cirrus,vpbr-max-att-db = <0x9>;
+		cirrus,vpbr-thld-uv = <0x2f8410>;
+		cirrus,vpbr-enable;
+		cirrus,vbbr-rel-rate = <0x2>;
+		cirrus,vbbr-wait = <0x1>;
+		cirrus,vbbr-atk-rate = <0x1>;
+		cirrus,vbbr-atk-step = <0x1>;
+		cirrus,vbbr-max-att-db = <0x4>;
+		cirrus,vbbr-thld-uv = <0xa0384>;
+		cirrus,vbbr-enable;
+		cirrus,bst-ipk-microamp = <0x3d0900>;
+		cirrus,pm-stdby-timeout-ms = <0x1f4>;
+		cirrus,pm-active-timeout-ms = <0xc8>;
+		cirrus,dbc-tx-lvl-thresh-fs = <0x384>;
+		cirrus,dbc-tx-lvl-hold-off-ms = <0x32>;
+		cirrus,dbc-rise-headroom = <0x5b8d80>;
+		cirrus,dbc-fall-headroom = <0x6acfc0>;
+		cirrus,dbc-env-rel-coef = <0x7a1200>;
+		cirrus,dbc-enable;
+		pinctrl-0 = <&cirrus_reset_default &cirrus_irq_default_2>;
+		pinctrl-names = "default";
+		reset-gpios = <&pm8550_gpios 0x1 0x1>;
+		interrupts = <0xc5 0x8>;
+		interrupt-parent = <&tlmm>;
+		reg = <0x43>;
+		compatible = "cirrus,cs40l26a";
+		status = "ok";
+	};
+};
+
+&tlmm {
+
+	cirrus_irq_default {
+
+		cirrus_irq_default_2: cirrus_irq_default_2 {
+
+			mux {
+				function = "gpio";
+				pins = "gpio197";
+			};
+
+			config {
+				input-enable;
+				drive-strength = <0x2>;
+				pins = "gpio197";
+			};
+		};
+	};
+};
+
+&pm8550_gpios {
+
+	gpio2_dig_out {
+
+		cirrus_reset_default: cirrus_reset_default {
+			input-disable;
+			output-low;
+			power-source = <0x0>;
+			function = "normal";
+			pins = "gpio1";
+		};
+	};
+};
