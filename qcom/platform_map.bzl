@@ -630,6 +630,10 @@ _platform_map = {
             {"name": "montague-moselle-overlay.dtbo"},
         ],
     },
+    "waipio": {
+        "dtb_list": [],
+        "dtbo_list": [],
+    },
 }
 
 def _get_dtb_lists(target, dt_overlay_supported):
